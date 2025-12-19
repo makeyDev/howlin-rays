@@ -1,0 +1,492 @@
+.headerStickyContainer{
+    position:fixed;
+    top: 0;
+    left: 0;
+    z-index: 101;
+    width: 100vw;
+}
+.adBar{
+    position: relative;
+    background: white;
+    height: 37px;
+}
+.adBar__inner{
+    display: flex;
+    width: calc(100% - 60px);
+    margin: auto;
+    height: 100%;
+}
+.adBar__text{
+    margin: auto;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    p{
+        margin: 0;
+        a{
+            color: #E92827;
+            display: inline-block;
+            margin-left: 5px;
+        }
+    }
+}
+.adBar__close{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 26px;
+}
+.adBar__closeIcon{
+    width: 21px;
+}
+.deskHeader{
+    position: relative;
+    height: 100px;
+    transition: all .2s;
+}
+
+.deskHeader__background{
+    background: #E92827;
+    transition: all .2s;
+    height: 0%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+.deskHeader__inner{
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: calc(100% - 60px);
+    max-width: 1330px;
+    margin: auto;
+    height: 100%;
+}
+.deskHeader__left{
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+}
+.deskHeader__logoWrapper{
+    display: block;
+    transition: all .2s;
+    margin: auto 0;
+    padding-top: 5px;
+}
+.deskHeader__logo{
+    width: 160px;
+}
+.deskHeader__right{
+    display: flex;
+    height: 100%;
+}
+.deskHeader__orderWrapper{
+    margin: auto 0;
+    height: 100%;
+}
+.deskHeader__cartWrapper{
+    margin: auto 0;
+}
+.deskHeader__cartButton{
+    position: relative;
+    padding: 5px;
+}
+.deskHeader__cartIcon{
+    width: 24px;
+}
+.deskHeader__cartNumber{
+    position: absolute;
+    text-align: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 100%;
+    line-height: 15px;
+    background: #E92827;
+    color: white;
+    font-size: 8px;
+    font-weight: 600;
+    bottom: -3px;
+    right: -1px;
+}
+.mobHeader{
+    display: none;
+}
+.deskHeader__navWrapper{
+    display: flex;
+    margin: auto 0;
+    margin-right: 39px;
+    height: 100%;
+}
+.deskNav__link{
+    display: flex;
+    height: 100%;
+    color: white;
+}
+.deskBav__linkTitle{
+    margin: auto 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    height: 43px;
+    line-height: 43px;
+}
+.deskHeader__orderLinkContainer{
+    margin-right: 24px;
+    height: 100%;
+    display: flex;
+}
+.deskHeader__orderLink{
+    display: flex;
+    margin: auto;
+}
+.deskHeader__orderArrow{
+    margin: auto 0;
+    margin-left: 7px;
+}
+.deskNav__linkContainer{
+    margin-left: 41px;
+    position:relative;
+}
+.yesChefStickyContainer{
+    position: fixed;
+    top: 62%;
+    left: -10px;
+    z-index:100
+}
+.yesChef{
+    position: relative;
+    width: 80px;
+    display: block;
+    height: 80px;
+}
+.yesChef__textImage{
+    position: absolute;
+    width: 80px;
+    top: -22px;
+    left: 18px;
+    transform-origin: bottom left;
+    transition: all .2s;
+    transform: scale(0);
+}
+.yesChef__image{
+    position: absolute;
+    width: 80px;
+}
+@keyframes yesChefAnimation{
+    0% {transform:scale(0);}
+    100% {transform:scale(1);}
+}
+.yesChef__textImage{
+    animation-iteration-count: infinite;
+    animation-duration: 1s;
+    animation-direction: alternate-reverse;
+    animation-delay: 2s;
+    animation-fill-mode: both;
+    animation-name: yesChefAnimation;
+}
+
+.yesChef:hover{
+    .yesChef__textImage{
+        animation-play-state: paused;
+        transform: scale(1)!important;
+    }
+}
+
+
+
+.deskNav__accordion{
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border: 2px solid black;
+    width: 240px;
+    box-shadow: 2px 2px 0px black;
+}
+.deskNav__accordionInner{
+    display: flex;
+    flex-direction: column;
+}
+.deskNav__accordionLink{
+    text-align: center;
+    text-decoration: none;
+    color: black;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    &:last-of-type{
+        margin-bottom:0;
+    }
+}
+.deskNav__accordionDrawer{
+    padding: 30px 10px;
+}
+
+.deskHeader__orderAccordion{
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border: 2px solid black;
+    width: 240px;
+    box-shadow: 2px 2px 0px black;
+}
+.deskHeader__orderAccordionInner{
+    display: flex;
+    flex-direction: column;
+}
+.deskHeader__orderAccordionDrawer{
+    padding: 30px 10px;
+}
+.deskHeader__orderLinkContainer{
+    position:relative;
+}
+
+.body--scrolled{
+    .deskHeader__background{
+        height:100%;
+    }
+    .mobHeader__background{
+        height:100%;
+    }
+}
+
+.headerStickyContainer:hover{
+    .deskHeader__background{
+        height:100%;
+    }
+    .mobHeader__background{
+        height:100%;
+    }
+}
+
+
+.deskNav__linkContainer:hover{
+    .deskBav__linkTitle{
+        border-bottom: 2px solid white;
+    }
+    .deskNav__accordion{
+        display: block!important;
+    }
+}
+
+.deskHeader__orderLinkContainer:hover{
+    .deskHeader__orderArrow{
+        transform:rotate(180deg);
+    }
+    .deskHeader__orderAccordion{
+        display: block!important;
+    }
+}
+
+
+.deskHeader__logoWrapper{
+    width: 160px;
+    height: 58px;
+    position: relative;
+}
+.deskHeader__logo{
+    position: absolute;
+    top: 0px;
+    left: 0;
+}
+
+.body--scrolled{
+    .deskHeader{
+        height: 80px;
+    }
+} 
+#main{
+    padding-top:37px;
+}
+.deskHeader__orderAccordionLabel{
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 2.8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    text-decoration: none;
+}
+.deskHeader__orderAccordionLabel--link{
+    margin-top:16px;
+    color:black;
+}
+
+.deskHeader__orderAccordionLabel--link:hover{
+    color:#E92827;
+}
+.deskNav__accordionLink:hover{
+    color:#E92827;
+}
+
+@media only screen and (max-width:900px){
+    .deskHeader{
+        display:none;
+    }
+    .mobHeader{
+        display:block;
+    }
+    .yesChefStickyContainer{
+        bottom: 30px;
+        top: auto;
+    }
+}
+
+.mobHeader{
+    position: relative;
+    height: 70px;
+    width: 100%;
+}
+.mobHeader__background{
+    background: #e92827;
+    transition: all .2s;
+    height: 0%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+.mobHeader__inner{
+    width: calc(100% - 40px);
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    height: 100%;
+}
+.mobHeader__left{
+    margin: auto 0;
+}
+.mobHeader__right{
+    margin: auto 0;
+    display: flex;
+}
+.mobHeader__burger{
+    width: 25px;
+}
+.mobHeader__cartWrapper{
+    margin: auto 0;
+    margin-left: 20px;
+}
+.mobHeader__cartIcon{
+    width: 24px;
+}
+
+.mobHeader__logoLink{
+    width: 110px;
+    position: relative;
+    height: 40px;
+    display: block;
+}
+.mobHeader__logo{
+    position: absolute;
+    top: 0;
+}
+.body--scrolledUp, .no-scroll{
+    .mobHeader__background{
+        height:100%;
+    }
+}
+.no-scroll{
+    height:100%;
+    overflow:hidden;
+}
+
+.mobNav{
+    position: absolute;
+    top: 100%;
+    height: calc(100vh - 106px);
+    width: 100%;
+    background: white;
+    overflow: auto;
+}
+.mobNav__inner{
+    position: relative;
+}
+.mobNav__navColumn{
+    width: calc(100% - 80px);
+    margin: auto;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+.mobNav__accordionTitleRow{
+    display: flex;
+    justify-content: space-between;
+    line-height:30px;
+}
+.mobNav__decorationWrapper{
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    height: calc(100vh - 106px - 100%);
+}
+.mobNav__decoration{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.mobNav__accordion{
+    border-bottom: 2px solid #e92827;
+    padding-bottom: 21px;
+    margin-bottom:30px;
+}
+.mobNav__accordionButton{
+    width: 100%;
+}
+.mobNav__accordionTitleRow{
+    padding-bottom: 9px;
+}
+.mobNav__accordionTitle{
+    font-family: 'Display';
+    font-size: 30px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.mobNav__accordionArrow{
+    width: 14px;
+    margin: auto 0;
+}
+
+.mobNav__accordion--open{
+    .mobNav__accordionArrow{
+        transform: rotate(180deg);
+    }
+}
+.mobNav__accordionShelf{
+    padding-top: 12px;
+}
+.mobHeader__orderAccordionLabel{
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.8px;
+    margin-bottom: 20px;
+    line-height: 14px;
+}
+.mobNav__accordionLink{
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 16px;
+    text-decoration: none;
+    color: black;
+    display: block;
+    &:last-of-type{
+        margin-bottom:0;
+    }
+}
+.mobHeader__orderAccordionLabel--link{
+    margin-top:30px;
+    text-decoration: none;
+    color: black;
+    display: block;
+    margin-bottom:0;
+}

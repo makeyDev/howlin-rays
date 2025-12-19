@@ -1,0 +1,33 @@
+<div class="adBar">
+  <div class="adBar__inner">
+    <div class="adBar__text">
+      {{ section.settings['text--richtext'] }}
+    </div>
+  </div>
+  <button class="adBar__close">
+    <img
+      class="adBar__closeIcon"
+      src="{{ section.settings.closeIcon | img_url: '42x' }}"
+      alt="close icon"
+    >
+  </button>
+</div>
+
+{% schema %}
+{
+  "name": "Alert Bar",
+  "settings": [
+    {
+      "id": "text--richtext",
+      "type": "richtext",
+      "label": "Text"
+    },
+    {
+      "id": "closeIcon",
+      "type": "image_picker",
+      "label": "Close Icon",
+      "info": "image size - 24px wide : 24px tall"
+    }
+  ]
+}
+{% endschema %}

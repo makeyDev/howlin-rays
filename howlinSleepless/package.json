@@ -1,0 +1,34 @@
+{
+  "name": "sleepify",
+  "version": "0.1.1",
+  "description": "A Sleepless Media Shopify Starter Theme",
+  "author": "Sleepless Media",
+  "license": "ISC",
+  "devDependencies": {
+    "@babel/core": "^7.5.5",
+    "@babel/preset-env": "^7.5.5",
+    "autoprefixer": "^9.6.1",
+    "cssnano": "^5.1.12",
+    "fancy-log": "^1.3.3",
+    "gulp-babel": "^8.0.0",
+    "gulp-concat": "^2.6.1",
+    "gulp-notify": "^4.0.0",
+    "gulp-postcss": "^8.0.0",
+    "gulp-sourcemaps": "^3.0.0",
+    "gulp-sass": "^5.1.0",
+    "gulp-sass-glob": "^1.1.0",
+    "gulp-uglify": "^3.0.2",
+    "postcss-import": "^12.0.1"
+  },
+  "scripts": {
+    "dev": "gulp dev",
+    "reload": "gulp reload",
+    "build": "gulp build"
+  },
+  "dependencies": {
+    "gulp": "^4.0.2",
+    "gulp-plumber": "^1.2.1",
+    "hamburgers": "^1.1.3",
+    "sass": "^1.54.0"
+  }
+}

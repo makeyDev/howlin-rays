@@ -1,0 +1,224 @@
+<div class="productPDP">
+  <div class="product__inner">
+    <div class="product__left">
+      <div class="product__galleryWrapper">
+        <div class="product__gallery">
+          <div class="product__gallerySlider swiper-wrapper">
+            {% for media in product.media %}
+              <div class="product__gallerySlide swiper-slide">
+                <div class="product__gallerySlideInner">
+                  <img
+                    class="product__gallerySlideImage"
+                    src="{{ media | img_url: '1400x' }}"
+                    alt="{{ media.alt }}"
+                  >
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <button class="product__galleryZoom">
+            <img
+              class="product__galleryZoomIcon"
+              src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/Zoom_button.png?v=1719874005"
+              alt="zoom icon"
+            >
+          </button>
+        </div>
+        <div class="product__thumbs">
+          <div class="product__thumbsSlider swiper-wrapper">
+            {% for media in product.media %}
+              <div class="product__thumbsSlide swiper-slide">
+                <div class="product__thumbsSlideInner">
+                  <img
+                    class="product__thumbslideImage"
+                    src="{{ media | img_url: '260x' }}"
+                    alt="{{ media.alt }}"
+                  >
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="product__right">
+      <div class="product__content">
+        <h1 class="product__title text--display">
+          {{ product.title | replace: '(test product)', '' }}
+        </h1>
+        <div
+          class="product__price"
+          sm-rc-current-price
+        >
+          {{ product.price | money }}
+        </div>
+        {% unless product.has_only_default_variant %}
+          {% for option in product.options_with_values %}
+            <div class="product__optionWrapper product__optionWrapper--{{ forloop.index }}">
+              <div class="product__optionLabel">
+                {{ option.name }}
+              </div>
+              <div class="product__optionFlex">
+                {% for value in option.values %}
+                  <button
+                    class="product__optionButton{% if forloop.first %} product__optionButton--active{% endif %}"
+                    data-name="{{ value }}"
+                  >
+                    <span>
+                      {{ value }}
+                    </span>
+                  </button>
+                {% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+        {% endunless %}
+        <div class="product__quantityWrapper">
+          <div class="product__quantityLabel">Quantity</div>
+          <div class="product__quantityBox">
+            <button class="product__quantityMinus">
+              <img
+                class="product__quantityMinusIcon"
+                src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/minus.png?v=1720472727"
+                alt="minus icon"
+              >
+            </button>
+            <div
+              class="product__quantityDisplay"
+              data-quantity="1"
+            >
+              1
+            </div>
+            <button class="product__quantityPlus">
+              <img
+                class="product__quantityPlusIcon"
+                src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/plus.png?v=1720472727"
+                alt="Plus icon"
+              >
+            </button>
+          </div>
+        </div>
+        <div class="product__addWrapper">
+          <button
+            class="product__addButton"
+            sm-rc-add-to-cart
+          >
+            <span class="product__addButtonText"> Add to bag </span>
+          </button>
+        </div>
+        <div class="product__whiteBox">
+          <div class="product__whiteBoxInner">
+            {% if product.metafields.custom.custom_description != blank %}
+              <div class="product__description">
+                {{ product.metafields.custom.custom_description }}
+              </div>
+            {% endif %}
+            {% if product.metafields.custom.materials != blank %}
+              <div class="product__accordionContainer">
+                <button class="product__accordionTop">
+                  <div class="product__accordionTopInner">
+                    <img
+                      class="product__accordionTopImage"
+                      src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/materials.png?v=1720465481"
+                      alt="materials icon"
+                    >
+                    <div class="product__accordionTitle">Materials</div>
+                    <img
+                      class="product__accordionArrow"
+                      src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/chevron_down.png?v=1720465664"
+                      alt="dropdown arrow icon"
+                    >
+                  </div>
+                </button>
+                <div
+                  class="product__accordionFrame"
+                  style="display:none;"
+                >
+                  <div class="product__accordionDrawer">
+                    <div class="product__accordionContent">
+                      {{ product.metafields.custom.materials }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+            {% if product.metafields.custom.dimensions != blank %}
+              <div class="product__accordionContainer">
+                <button class="product__accordionTop">
+                  <div class="product__accordionTopInner">
+                    <img
+                      class="product__accordionTopImage"
+                      src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/ruler.png?v=1720465481"
+                      alt="materials icon"
+                    >
+                    <div class="product__accordionTitle">Dimensions</div>
+                    <img
+                      class="product__accordionArrow"
+                      src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/chevron_down.png?v=1720465664"
+                      alt="dropdown arrow icon"
+                    >
+                  </div>
+                </button>
+                <div
+                  class="product__accordionFrame"
+                  style="display:none;"
+                >
+                  <div class="product__accordionDrawer">
+                    <div class="product__accordionContent">
+                      {{ product.metafields.custom.dimensions }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+            {% if product.metafields.custom.care_instructions != blank %}
+              <div class="product__accordionContainer">
+                <button class="product__accordionTop">
+                  <div class="product__accordionTopInner">
+                    <img
+                      class="product__accordionTopImage"
+                      src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/heart.png?v=1720465481"
+                      alt="materials icon"
+                    >
+                    <div class="product__accordionTitle">Care Instructions</div>
+                    <img
+                      class="product__accordionArrow"
+                      src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/chevron_down.png?v=1720465664"
+                      alt="dropdown arrow icon"
+                    >
+                  </div>
+                </button>
+                <div
+                  class="product__accordionFrame"
+                  style="display:none;"
+                >
+                  <div class="product__accordionDrawer">
+                    <div class="product__accordionContent">
+                      {{ product.metafields.custom.care_instructions }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+            <div class="product__shareWrapper">
+              <button class="product__shareButton">
+                <img
+                  class="product__shareButtonImage"
+                  src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/share.png?v=1720465481"
+                  alt="share icon"
+                >
+                <div class="product__shareTitle">Share</div>
+              </button>
+              <input
+                class="product__shareUrl"
+                readonly
+                value="{{ canonical_url }}"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% include 'sm-rc-widget' %}

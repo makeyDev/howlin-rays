@@ -1,0 +1,76 @@
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: red;
+  color: $white;
+}
+
+::-moz-selection {
+  background: red;
+  color: $white;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  padding-bottom:0!important;
+  &.mobile-menu-open {
+    overflow: hidden;
+  }
+}
+#main{
+  transition:padding-top .2s;
+}
+
+body { 
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  background: #E92827;
+}
+
+
+/* The default outline styling, for greatest accessibility. */
+/* You can skip this to just use the browser's defaults. */
+:focus {
+}
+
+
+p {
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+  margin-top: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.iframe-wrap {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding-top: 56.25%;
+
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+  }
+}

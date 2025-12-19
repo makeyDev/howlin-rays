@@ -1,0 +1,29 @@
+.qty {
+  max-width: 90px;
+  border: 1px solid $black;
+  // padding: 10px;
+
+  .js-qty {
+    width: calc( 100% / 3 );
+    height: 10px;
+    padding: 22px 0;
+
+    &:hover {
+      opacity: .5;
+    }
+
+    &--minus {
+      background: url( 'icon-minus.svg' ) center no-repeat;
+    }
+
+    &--plus {
+      background: url( 'icon-plus.svg' ) center no-repeat;
+    }
+  }
+
+  input {
+    width: calc( 100% / 3 );
+    border: none;
+    text-align: center;
+  }
+}

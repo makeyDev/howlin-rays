@@ -1,0 +1,81 @@
+<div
+  class="pageHero"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="pageHero__bkg">
+    <img
+      class="pageHero__bkgImage"
+      src="{{ section.settings.background--image_picker | img_url: '1600x' }}"
+      alt="{{ section.settings.background--image_picker.alt }}"
+    >
+    <div class="pageHero__bkgPattern"></div>
+  </div>
+  <div class="pageHero__content">
+    <h1 class="pageHero__title text--display text--120">
+      {{ section.settings.title }}
+    </h1>
+    {% if section.settings.text != blank %}
+      <div class="pageHero__text">
+        {{ section.settings.text }}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page Banner",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "background--image_picker",
+      "type": "image_picker",
+      "label": "Background",
+      "info": "image size - 1600px wide : 556px tall"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "label": "Text"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,25 @@
+<div class="colBanner">
+  <div class="colBanner__upper">
+    <img
+      class="colBanner__bannerImage"
+      src="{{ collection.metafields.custom.banner_image | img_url: '1600x' }}"
+      alt="{{ collection.metafields.custom.banner_image.alt }}"
+    >
+    <div
+      class="colBanner__bannerBorder"
+      style="background-image:url(https://howlinrays.com/cdn/shop/files/Rectangle_28_1600x.png?v=1718056760);"
+    ></div>
+  </div>
+  <div class="colBanner__lower">
+    <h1 class="colBanner__title text--display">
+      {% if collection.metafields.custom.title_override != blank %}
+        {{ collection.metafields.custom.title_override }}
+      {% else %}
+        {{ collection.title }}
+      {% endif %}
+    </h1>
+    <div class="colBanner__text">
+      {{ collection.metafields.custom.description }}
+    </div>
+  </div>
+</div>

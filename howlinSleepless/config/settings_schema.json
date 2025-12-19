@@ -1,0 +1,56 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Sleepify Theme",
+    "theme_version": "1.0.1",
+    "theme_author": "Sleepless Media",
+    "theme_documentation_url": "https:\/\/github.com\/Shopify\/skeleton-theme",
+    "theme_support_url": "https:\/\/github.com\/Shopify\/skeleton-theme\/issues"
+  },
+  {
+    "name": "Favicon Image",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon Image",
+        "info": "Image should be in PNG format at minimum of 256 x 256 pixels"
+      }
+    ]
+  },
+  {
+    "name": "Social Links",
+    "settings": [
+      {
+        "type": "text",
+        "id": "facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "text",
+        "id": "twitter",
+        "label": "Twitter"
+      },
+      {
+        "type": "text",
+        "id": "instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "text",
+        "id": "youtube",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Free Shipping",
+    "settings": [
+      {
+        "id": "free_ship",
+        "type": "number",
+        "label": "Free Shipping Threshold"
+      }
+    ]
+  }
+]

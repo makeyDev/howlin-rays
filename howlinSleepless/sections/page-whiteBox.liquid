@@ -1,0 +1,171 @@
+<div
+  class="whiteBox"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="whiteBox__box">
+    <div class="whiteBox__inner">
+      {% for block in section.blocks %}
+        {% if block.type == 'sideBySide' %}
+          <div class="whiteBox__content{% if block.settings.mirror--checkbox %} whiteBox__content--mirror{% endif %}">
+            <div class="whiteBox__imageSide">
+              <div class="whiteBox__imageWrapper">
+                <img
+                  class="whiteBox__image"
+                  src="{{ block.settings.image--image_picker | img_url: '1100x' }}"
+                  alt="{{ block.settings.image--image_picker.alt }}"
+                >
+              </div>
+            </div>
+            <div class="whiteBox__textSide">
+              <div class="whiteBox__textWrapper">
+                {% if block.settings.title != blank %}
+                  <div class="whiteBox__title">
+                    {{ block.settings.title }}
+                  </div>
+                {% endif %}
+                {% if block.settings['text--richtext'] != blank %}
+                  <div class="whiteBox__text">
+                    {{ block.settings['text--richtext'] }}
+                  </div>
+                {% endif %}
+                {% if block.settings['mainButtonLink--url'] != blank %}
+                  <a
+                    class="btn btn--red whiteBox__mainButton"
+                    href="{{ block.settings.mainButtonLink--url }}"
+                    {% if block.settings['mainButtonLinkOutside--checkbox'] %}
+                      target="_blank"
+                    {% endif %}
+                  >
+                    {{ block.settings.mainButtonText }}
+                  </a>
+                {% endif %}
+                {% if block.settings.secondSectionTitle != blank %}
+                  <div class="whiteBox__secondTitle">
+                    {{ block.settings.secondSectionTitle }}
+                  </div>
+                {% endif %}
+                {% if block.settings['secondButtonLink--url'] != blank %}
+                  <a
+                    class="btn btn--red whiteBox__mainButton"
+                    href="{{ block.settings.secondButtonLink--url }}"
+                    {% if block.settings['secondButtonLinkOutside--checkbox'] %}
+                      target="_blank"
+                    {% endif %}
+                  >
+                    {{ block.settings.secondButtonText }}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page White Box",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "sideBySide",
+      "name": "Side By Side",
+      "settings": [
+        {
+          "id": "mirror--checkbox",
+          "type": "checkbox",
+          "label": "Mirror?"
+        },
+        {
+          "id": "image--image_picker",
+          "type": "image_picker",
+          "label": "Image",
+          "info": "image size - 1100px wide : any height"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Title"
+        },
+        {
+          "id": "text--richtext",
+          "type": "richtext",
+          "label": "Text"
+        },
+        {
+          "id": "mainButtonLink--url",
+          "type": "url",
+          "label": "Main Button Link"
+        },
+        {
+          "id": "mainButtonLinkOutside--checkbox",
+          "type": "checkbox",
+          "label": "Outside Link?"
+        },
+        {
+          "id": "mainButtonText",
+          "type": "text",
+          "label": "Main Button Text"
+        },
+        {
+          "id": "secondSectionTitle",
+          "type": "text",
+          "label": "Second Section Title"
+        },
+        {
+          "id": "secondButtonLink--url",
+          "type": "url",
+          "label": "Second Button Link"
+        },
+        {
+          "id": "secondButtonLinkOutside--checkbox",
+          "type": "checkbox",
+          "label": "Outside Link?"
+        },
+        {
+          "id": "secondButtonText",
+          "type": "text",
+          "label": "Second Button Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page White Box"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,80 @@
+.homeHero{
+    position: relative;
+}
+.homeHero__background{
+    background: black;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.homeHero__videoWrapper{
+    opacity: .7;
+    height: 100%;
+    width: 100%;
+}
+.homeHero__videoPlaceholder{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.homeHero__videoContianer{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.homeHero__bottomBorder{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background-size: 1440px;
+}
+.homeHero__inner{
+    position: relative;
+    z-index: 1;
+    color: white;
+    height: 100%;
+    width: 100%;
+    display: flex;
+}
+.homeHero__content{
+    margin: auto;
+    max-width: 490px;
+    text-align: center;
+    padding-top: 61px;
+}
+.homeHero__title{
+    line-height: 130px;
+    text-transform: uppercase;
+}
+.homeHero__text{
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    margin-top: 17px;
+    margin-bottom: 23px;
+}
+.homeHero__muteToggle{
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    right: 20px;
+    bottom: 34px;
+}
+@media only screen and (max-width:900px){
+    .homeHero{
+        height: calc(100vh - 37px);
+    }
+    .homeHero__title{
+        font-size: 50px;
+        line-height: normal;
+    }
+    .homeHero__text{
+        margin-top: 20px;
+    }
+}

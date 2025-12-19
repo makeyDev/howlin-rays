@@ -1,0 +1,609 @@
+/** HERO GENERIC **/
+.hero {
+  position: relative;
+
+  .hero {
+    &__slider {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/** HERO SLIDERS **/
+
+// Hero Full
+.hero--full {
+  .slick-dots {
+    bottom: 30px;
+
+    li {
+      width: auto;
+      height: auto;
+
+      &.slick-active {
+        button {
+          &::before {
+            opacity: 1;
+          }
+        }
+      }
+    }
+
+    button {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+
+      &::before {
+        opacity: 1;
+        content: '';
+        height: 100%;
+        width: 100%;
+        border-radius: 100%;
+        position: static;
+        display: block;
+      }
+    }
+  }
+
+  .slick-arrow {
+    @include md {
+      display: none;
+    }
+  }
+
+  .hero {
+    &__slide {
+      position: relative;
+
+      .slide {
+        &__background {
+          object-fit: cover;
+          width: 100%;
+
+          @include sm {
+            display: none;
+          }
+        }
+
+        &__content {
+          @extend %center-vertical;
+          width: 100%;
+          color: $white;
+
+          &--left {
+            .inner {
+              margin-right: auto;
+              text-align: left;
+            }
+          }
+
+          &--center {
+            .inner {
+              margin: 0 auto;
+              text-align: center;
+            }
+          }
+
+          &--right {
+            .inner {
+              margin-left: auto;
+              text-align: right;
+            }
+          }
+
+          .inner {
+            max-width: 490px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Hero Full Vertical
+.hero--full-vert {
+  .slick-dots {
+    bottom: 30px;
+
+    li {
+      width: auto;
+      height: auto;
+
+      &.slick-active {
+        button {
+          &::before {
+            opacity: 1;
+          }
+        }
+      }
+    }
+
+    button {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+
+      &::before {
+        opacity: 1;
+        content: '';
+        height: 100%;
+        width: 100%;
+        border-radius: 100%;
+        position: static;
+        display: block;
+      }
+    }
+  }
+
+  .hero {
+    &__slide {
+      position: relative;
+
+      .slide {
+        &__background {
+          img {
+            object-fit: cover;
+          }
+        }
+
+        &__content {
+          @extend %center-vertical;
+          width: 100%;
+          color: $white;
+
+          &--left {
+            .inner {
+              margin-right: auto;
+              text-align: left;
+            }
+          }
+
+          &--center {
+            .inner {
+              margin: 0 auto;
+              text-align: center;
+            }
+          }
+
+          &--right {
+            .inner {
+              margin-left: auto;
+              text-align: right;
+            }
+          }
+
+          .inner {
+            max-width: 490px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Hero Split
+.hero--split {
+  .split--dots {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    width: 50%;
+
+    .slick-dots {
+      width: 490px;
+      position: static;
+      text-align: left;
+      margin: 0 auto;
+
+      li {
+        width: auto;
+        height: auto;
+
+        &.slick-active {
+          button {
+            &::before {
+              opacity: 1;
+            }
+          }
+        }
+      }
+
+      button {
+        width: 12px;
+        height: 12px;
+        padding: 0;
+
+        &::before {
+          content: '';
+          height: 100%;
+          width: 100%;
+          border-radius: 100%;
+          position: static;
+          display: block;
+        }
+      }
+    }
+  }
+
+  .hero {
+    &__slide {
+      position: relative;
+
+      .slide {
+        &__img {
+          width: 50%;
+          object-fit: cover;
+        }
+
+        &__content {
+          width: 50%;
+          background: $dgrey;
+          position: relative;
+
+          .inner {
+            max-width: 490px;
+            @extend %center-center;
+            width: 100%;
+            color: $white;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Hero Split Flip
+.hero--split-flip {
+  .split--dots {
+    position: absolute;
+    bottom: 30px;
+    right: 0;
+    width: 50%;
+
+    .slick-dots {
+      width: 490px;
+      position: static;
+      text-align: left;
+      margin: 0 auto;
+
+      li {
+        width: auto;
+        height: auto;
+
+        &.slick-active {
+          button {
+            &::before {
+              opacity: 1;
+            }
+          }
+        }
+      }
+
+      button {
+        width: 12px;
+        height: 12px;
+        padding: 0;
+
+        &::before {
+          content: '';
+          height: 100%;
+          width: 100%;
+          border-radius: 100%;
+          position: static;
+          display: block;
+        }
+      }
+    }
+  }
+
+  .hero {
+    &__slide {
+      position: relative;
+
+      .slide {
+        &__img {
+          width: 50%;
+          object-fit: cover;
+        }
+
+        &__content {
+          width: 50%;
+          background: $dgrey;
+          position: relative;
+
+          .inner {
+            max-width: 490px;
+            @extend %center-center;
+            width: 100%;
+            color: $white;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+/** HERO STATIC **/
+.hero--static {
+  height: 240px;
+  background: $dgrey;
+
+  @include md {
+    height: 340px;
+  }
+
+  .hero {
+    &__content {
+      @extend %center-center;
+      width: 100%;
+
+      &--left {
+        .inner {
+          margin-right: auto;
+          text-align: left;
+        }
+      }
+
+      &--center {
+        .inner {
+          margin: 0 auto;
+          text-align: center;
+        }
+      }
+
+      &--right {
+        .inner {
+          margin-left: auto;
+          text-align: right;
+        }
+      }
+
+      .inner {
+        max-width: 550px;
+        color: $white;
+
+        @include md {
+          text-align: center;
+          margin: 0 auto;
+        }
+
+        p {
+          margin: 15px 0 0 0;
+        }
+      }
+    }
+  }
+}
+
+/** SLICK DOTS STYLES **/
+.dots--solid {
+  .slick-dots {
+    li {
+      width: auto;
+      height: auto;
+
+      &.slick-active {
+        button {
+          &::before {
+            opacity: 1;
+          }
+        }
+      }
+    }
+
+    button {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+
+      &::before {
+        opacity: 1;
+        content: '';
+        height: 100%;
+        width: 100%;
+        border-radius: 100%;
+        position: static;
+        display: block;
+        opacity: .5;
+        background: $white;
+      }
+    }
+  }
+}
+
+.dots--outline {
+  .slick-dots {
+    li {
+      width: auto;
+      height: auto;
+
+      &.slick-active {
+        button {
+          &::before {
+            background: $white;
+          }
+        }
+      }
+    }
+
+    button {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+
+      &::before {
+        border: 1px solid $white;
+        opacity: 1;
+        content: '';
+        height: 100%;
+        width: 100%;
+        border-radius: 100%;
+        position: static;
+        display: block;
+      }
+
+      &:hover {
+        &::before {
+          background: $white;
+          opacity: .5;
+        }
+      }
+    }
+  }
+}
+
+.dots--vertical {
+  .slick-dots {
+    @extend %center-vertical;
+    bottom: auto;
+    left: 30px;
+    text-align: left;
+    width: 25px;
+
+    li {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0;
+
+      &.slick-active {
+        button {
+          &::before {
+            height: 2px;
+          }
+        }
+      }
+    }
+
+    button {
+      width: 100%;
+      padding: 0;
+      padding: 10px 0;
+
+      &::before {
+        @extend %trans;
+        background: $white;
+        opacity: 1;
+        height: 1px;
+        content: '';
+        width: 100%;
+        position: static;
+        display: block;
+      }
+
+      &:hover {
+        &::before {
+          height: 2px;
+        }
+      }
+    }
+  }
+}
+
+/** SLICK ARROWS STYLES **/
+.hero {
+  .slick-arrow {
+    z-index: 9;
+
+    &:hover {
+      opacity: .5;
+    }
+  }
+
+  .slick-prev {
+    left: 25px;
+  }
+
+  .slick-next {
+    right: 25px;
+  }
+}
+
+.arrows--solid {
+  .slick-arrow {
+    height: 25px;
+    width: 14px;
+
+    &::before {
+      content: '';
+      opacity: 1;
+      display: block;
+      height: 100%;
+      width: 100%;
+    }
+
+    &.slick-next {
+      &::before {
+        background: url( 'arrow-solid-right.svg' ) center no-repeat;
+      }
+    }
+
+    &.slick-prev {
+      &::before {
+        background: url( 'arrow-solid-left.svg' ) center no-repeat;
+      }
+    }
+  }
+}
+
+.arrows--line {
+  .slick-arrow {
+    height: 28px;
+    width: 16px;
+
+    &::before {
+      content: '';
+      opacity: 1;
+      display: block;
+      height: 100%;
+      width: 100%;
+    }
+
+    &.slick-next {
+      &::before {
+        background: url( 'arrow-line-right.svg' ) center no-repeat;
+      }
+    }
+
+    &.slick-prev {
+      &::before {
+        background: url( 'arrow-line-left.svg' ) center no-repeat;
+      }
+    }
+  }
+}
+
+.arrows--circle {
+  .slick-arrow {
+    height: 44px;
+    width: 44px;
+
+    &::before {
+      content: '';
+      opacity: 1;
+      display: block;
+      height: 100%;
+      width: 100%;
+    }
+
+    &.slick-next {
+      &::before {
+        background: url( 'arrow-circle-right.svg' ) center no-repeat;
+      }
+    }
+
+    &.slick-prev {
+      &::before {
+        background: url( 'arrow-circle-left.svg' ) center no-repeat;
+      }
+    }
+  }
+}
+
+.arrows--none {
+  .slick-arrow {
+    display: none !important;
+  }
+}

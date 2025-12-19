@@ -1,0 +1,89 @@
+.pageThreeCards{
+    position: relative;
+}
+.pageThreeCards__marquee{
+    top: 50px!important;
+}
+.pageThreeCard__inner{
+    position: relative;
+    padding-top: 70px;
+    width: calc(100% - 60px);
+    margin: auto;
+    max-width: 1330px;
+    display: flex;
+    justify-content: space-between;
+}
+.pageThreeCard__card{
+    width: calc((100% - 120px) / 3);
+}
+.pageThreeCard__cardInner{
+    color: white;
+    text-decoration: none;
+}
+.pageThreeCard__cardUpper{
+    border: 2px solid white;
+    box-shadow: 2px 2px 0px white;
+}
+.pageThreeCard__imageWrapper{
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-top: 100%;
+}
+.pageThreeCard__image{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.pageThreeCard__cardLower{
+    margin-top: 15px;
+}
+.pageThreeCard__title{
+    font-size: 25px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 35px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.pageThreeCard__card:nth-of-type(2){
+    position: relative;
+    top: 20px;
+}
+.pageThreeCard__card{
+    transform:scale(1);
+    transition:all .2s;
+}
+.pageThreeCard__card:hover{
+    transform:scale(1.05);
+}
+
+@media only screen and (max-width:900px){
+    .pageThreeCards{
+        .homeMerch__marqueeFrame, .homeMerch__marqueeSled{
+            height: 80px;
+        }
+        .homeMerch__marqueeImg{
+            height:80px;
+            width:1426px;
+        }
+    }
+    .pageThreeCard__inner{
+        padding-top: 40px;
+        flex-direction: column;
+    }
+    .pageThreeCard__card{
+        width: 100%;
+        max-width: 400px;
+        margin: auto;
+        margin-bottom: 30px;
+        top:0!important;
+    }
+    .pageThreeCard__title{
+        font-size: 17px;
+        line-height: 20px;
+    }
+}

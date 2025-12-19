@@ -1,0 +1,126 @@
+.pageLocation__whiteBox{
+    width: calc(100% - 60px);
+    background: white;
+    border: 2px solid black;
+    margin: auto;
+    max-width: 1330px;
+    box-shadow: 2px 2px 0 black;
+    padding: 80px;
+}
+.pageLocation__titleRow{
+    font-size: 80px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: Display;
+    border-bottom: 2px dashed black;
+    padding-bottom: 15px;
+}
+.pageLocation__flex{
+    display: flex;
+    margin-top: 40px;
+    justify-content: space-between;
+}
+.pageLocation__flex--mirror{
+    flex-direction:row-reverse;
+}
+.pageLocation__infoSide{
+    width: 300px;
+}
+.pageLocation__imageSide{
+    width: calc(100% - 380px);
+    overflow: hidden;
+}
+.pageLocationSlide{
+    height:auto!important;
+}
+.pageLocationSlide__imageWrapper{
+    height:100%;
+}
+.pageLocationSlide__image{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.pageLocation__text{
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 26px;
+}
+.pageLocation__section{
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 2px dashed #e92827;
+}
+.pageLocation__sectionTitle{
+    font-size: 25px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 35px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+.pageLocation__sectionText{
+    p{
+        margin-bottom: 12px;
+    }
+    strong{
+        letter-spacing: 2.8px;
+    }
+}
+.pageLocation__sectionLink{
+    display: flex;
+    color: black;
+    text-decoration: none;
+    margin-bottom: 20px;
+    transition:all .2s;
+    position:relative;
+    left:0;
+    &:hover{
+        left:8px;
+    }
+}
+.pageLocation__sectionLinkIcon{
+    width: 20px;
+    height: 20px;
+}
+.pageLocation__sectionLinkText{
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    margin: auto 0;
+    margin-left: 10px;
+}
+
+@media only screen and (max-width:900px){
+    .pageLocation__whiteBox{
+        padding: 30px;
+        width: calc(100% - 30px);
+    }
+    .pageLocation__titleRow{
+        font-size: 40px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 50px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .pageLocation__flex{
+        flex-direction: column-reverse !important;
+        margin-top: 30px;
+    }
+    .pageLocation__infoSide{
+        width: 100%;
+        margin-top: 20px;
+    }
+    .pageLocation__imageSide{
+        width: 100%;
+    }
+}

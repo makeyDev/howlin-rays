@@ -1,0 +1,155 @@
+<div class="article">
+  <!-- banner -->
+  <div class="pageHero pageHero--article">
+    <div class="pageHero__bkg">
+      {% if article.metafields.custom.banner_image == blank %}
+        <img
+          class="pageHero__bkgImage"
+          src="{{ article.image | img_url: '1600x' }}"
+          alt="{{ article.image.alt }}"
+        >
+      {% else %}
+        <img
+          class="pageHero__bkgImage"
+          src="{{ article.metafields.custom.banner_image | img_url: '1600x' }}"
+          alt="{{ article.metafields.custom.banner_image }}"
+        >
+      {% endif %}
+      <div class="pageHero__bkgPattern"></div>
+    </div>
+    <div class="pageHero__content">
+      <h1 class="pageHero__title text--display text--120">
+        {{ article.title }}
+      </h1>
+    </div>
+  </div>
+  <!-- content -->
+  <div class="articleHeaderRow">
+    <div class="articleHeaderRow__authorWrapper">
+      <div class="articleHeaderRow__author">Written by: {{ article.author }}</div>
+    </div>
+    <div class="articleHeaderRow__share">
+      <div class="articleNew__socialLabel">Share:</div>
+      <a
+        class="articleNew__socialShare articleNew__socialShare--facebook"
+        href="https://www.facebook.com/sharer/sharer.php?u={{ canonical_url }}"
+        target="_blank"
+      >
+        <img
+          class="articleNew__socialButton"
+          src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/facebook_9e01499a-8bf2-4abd-9aa3-f96fa02a33a7.png?v=1726083370"
+          alt="Facebook"
+        >
+      </a>
+      <a
+        class="articleNew__socialShare articleNew__socialShare--twitter"
+        href="http://twitter.com/share?text={{ article.url }}&url={{ canonical_url }}"
+        target="_blank"
+      >
+        <img
+          class="articleNew__socialButton"
+          src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/twitter_7ddb38a7-47b4-4c8b-aa2c-18d62265c9e3.png?v=1726083370"
+          alt="Twitter"
+        >
+      </a>
+
+      <a
+        class="articleNew__socialShare articleNew__socialShare--hyperlink"
+        onclick="copyURI(event)"
+        href="{{ canonical_url }}"
+        target="_blank"
+      >
+        <img
+          class="articleNew__socialButton"
+          src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/Frame_41_1.png?v=1726083370"
+          alt="Hyperlink"
+        >
+      </a>
+
+      <a
+        class="articleNew__socialShare articleNew__socialShare--mail"
+        href="mailto:?subject={{ article.title }}&amp;body=Check out this article {{ canonical_url }}."
+        target="_blank"
+      >
+        <img
+          class="articleNew__socialButton"
+          src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/Frame_42_1.png?v=1726083370"
+          alt="Mail"
+        >
+      </a>
+    </div>
+  </div>
+  <!-- content -->
+  <div class="pageContent__whiteBox">
+    <div class="pageContent__inner">
+      {{ article.content | replace: '--line--', '<div class="pageContent__line"></div>' }}
+    </div>
+  </div>
+  <!-- recommended -->
+  <div class="articleRecommended">
+    <div class="articleRecommended__upper">
+      <div class="articleRecommended__title text--display">Recommended Reading</div>
+      <div class="articleRecommended__linkWrapper">
+        <a
+          class="articleRecommended__link btn btn--white"
+          href="{{ blog.url }}"
+        >
+          Back to the Blog
+        </a>
+      </div>
+    </div>
+    <div class="articleRecommended__grid">
+      {% assign _count = 0 %}
+      {% assign _mainTag = '' %}
+      {% for tag in article.tags %}
+        {% if forloop.first %}
+          {% assign _mainTag = tag %}
+        {% endif %}
+      {% endfor %}
+      {% for _article in blog.articles %}
+        {% if _count < 4 %}
+          {% if _article.tags contains _mainTag %}
+            {% if _article.handle != article.handle %}
+              <div class="articleCard">
+                <a
+                  class="articleCard__inner"
+                  href="{{ _article.url }}"
+                >
+                  <div class="articleCard__upper">
+                    <div class="articleCard__imageWrapper">
+                      <img
+                        class="articleCard__image"
+                        src="{{ _article.image | img_url: '650x' }}"
+                      >
+                    </div>
+                  </div>
+                  <div class="articleCard__lower">
+                    <div class="articleCard__title">
+                      {{ _article.title }}
+                    </div>
+                    <div class="articleCard__readMore">Read More</div>
+                  </div>
+                </a>
+              </div>
+              {% assign _count = _count | plus: 1 %}
+            {% endif %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  function copyURI(evt) {
+    evt.preventDefault();
+    navigator.clipboard.writeText(evt.target.getAttribute('href')).then(
+      () => {
+        /* clipboard successfully set */
+      },
+      () => {
+        /* clipboard write failed */
+      }
+    );
+  }
+</script>

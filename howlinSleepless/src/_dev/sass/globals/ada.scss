@@ -1,0 +1,26 @@
+.skip-to-link {
+  left:-999px;
+  position:absolute;
+  top:auto;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  z-index:-999;
+
+  &:focus,
+  &:active {
+    left: auto !important;
+    top: auto !important;
+    height: auto !important;
+    width: auto! important;
+    overflow:auto !important;
+    z-index:999999 !important;
+  }
+}
+
+*{
+  &:focus-visible {
+    outline: none !important;
+    outline-offset: 2px !important;
+  }
+}

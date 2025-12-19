@@ -1,0 +1,132 @@
+.article {
+  &__single {
+    .container {
+      .inner {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+    }
+
+    .article {
+      &__hero {
+        margin-bottom: 40px;
+
+        img {
+          width: 100%;
+          object-fit: cover;
+        }
+      }
+
+      &__heading {
+        margin-bottom: 40px;
+
+        h1 {
+          margin-bottom: 10px;
+        }
+      }
+
+      &__content {
+        padding-bottom: 40px;
+
+        img,
+        iframe {
+          display: block;
+          margin: 20px auto;
+        }
+
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+          margin-bottom: 15px;
+        }
+      }
+
+      &__footer {
+        padding: 20px 0;
+        margin: 20px 0;
+        border-top: 1px solid $dgrey;
+        border-bottom: 1px solid $dgrey;
+
+        .article {
+          &__pagination {
+            width: calc( 100% / 5 );
+
+            @include lg {
+              display: none;
+            }
+
+            a {
+              @extend .eyebrow;
+            }
+
+            &--prev {
+              a {
+                margin-right: 10px;
+              }
+            }
+
+            &--next {
+              a {
+                margin-left: 10px;
+              }
+            }
+          }
+
+          &__share {
+            width: calc( 100% / 2 );
+
+            @include lg {
+              width: 100%;
+            }
+
+            .label {
+              margin-right: 5px;
+            }
+
+            .tags,
+            .share {
+              width: 100%;
+            }
+
+            .tags {
+              font-size: 12px;
+              margin-bottom: 10px;
+            }
+
+            .share {
+              font-size: 12px;
+
+              a {
+                margin: 0 5px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.article {
+  &__related {
+    padding: 40px 0;
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .related {
+      &__wrap {
+        margin: 0 -15px;
+
+        .article {
+          @include md {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}

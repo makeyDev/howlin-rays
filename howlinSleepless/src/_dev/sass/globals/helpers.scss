@@ -1,0 +1,329 @@
+/* ------------------------------------------------------------ *\
+	ADA related
+\* ------------------------------------------------------------ */
+.sr-only,
+.slick-sr-only {
+	border: 0 !important;
+	clip: rect(1px, 1px, 1px, 1px) !important;
+	-webkit-clip-path: inset(50%) !important;
+  clip-path: inset(50%) !important;
+	height: 1px !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	padding: 0 !important;
+	position: absolute !important;
+	width: 1px !important;
+	white-space: nowrap !important;
+}
+
+
+/* ------------------------------------------------------------ *\
+	Position related
+\* ------------------------------------------------------------ */
+
+%center-center,
+.center-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+%center-horizontal,
+.center-horizontal {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+%center-vertical,
+.center-vertical {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+%unset-center,
+.unset-center {
+  position: relative;
+  top: 0;
+  transform: none;
+}
+
+%static,
+.static {
+  position: static;
+  top: 0;
+  left: 0;
+  transform: none;
+}
+
+
+/* ------------------------------------------------------------ *\
+	Display related
+\* ------------------------------------------------------------ */
+
+.d-flex {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.d-none {
+  display: none;
+}
+
+.d-block {
+  display: block;
+}
+
+.d-inline-block {
+  display: inline-block;
+}
+
+.d-inline {
+  display: inline;
+}
+
+.dir-column {
+  flex-direction: column;
+}
+
+.dir-row {
+  flex-direction: row;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-right {
+  justify-content: right;;
+}
+
+.align-start {
+  align-items: flex-start;
+}
+
+.align-end {
+  align-items: flex-end;
+}
+
+.align-base {
+  align-items: baseline;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.align-left {
+  align-items: left;
+}
+
+.align-right {
+  align-items: right;
+}
+
+
+/* ------------------------------------------------------------ *\
+	Typography related
+\* ------------------------------------------------------------ */
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-justify {
+  text-align: justify;
+}
+
+.text-upper {
+  text-transform: uppercase;
+}
+
+.text-capital {
+  text-transform: capitalize;
+}
+
+.text-lower {
+  text-transform: lowercase;
+}
+
+.no-dec {
+  text-decoration: none;
+}
+
+.list-reset {
+  margin: 0;
+  padding: 0;
+
+  li {
+    list-style-type: none;
+  }
+}
+
+
+/* ------------------------------------------------------------ *\
+	FX/Animation related
+\* ------------------------------------------------------------ */
+
+%trans,
+.trans {
+  transition: all .17s ease-in-out;
+}
+
+
+/* ------------------------------------------------------------ *\
+	Responsive breakpoint classes
+\* ------------------------------------------------------------ */
+
+$breakpoints: ( 
+  'xl':$screen-xl-max,
+  'lg':$screen-lg-max,
+  'md':$screen-md-max,
+  'sm':$screen-sm-max,
+  'xs':$screen-xs-max
+);
+
+@each $breakpoint, $name in $breakpoints { 
+
+  @media( max-width: #{$name} ) {
+    .d-flex-#{$breakpoint} {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .d-block-#{$breakpoint} {
+      display: block;
+    }
+
+    .d-inline-block-#{$breakpoint} {
+      display: inline-block;
+    }
+
+    .d-inline-#{$breakpoint} {
+      display: inline;
+    }
+
+    .d-none-#{$breakpoint} {
+      display: none;
+    }
+
+    .dir-column-#{$breakpoint} {
+      flex-direction: column;
+    }
+    
+    .dir-row-#{$breakpoint} {
+      flex-direction: row;
+    }
+    
+    .justify-between-#{$breakpoint} {
+      justify-content: space-between;
+    }
+    
+    .justify-center-#{$breakpoint} {
+      justify-content: center;
+    }
+    
+    .justify-right-#{$breakpoint} {
+      justify-content: right;;
+    }
+    
+    .align-start-#{$breakpoint} {
+      align-items: flex-start;
+    }
+    
+    .align-end-#{$breakpoint} {
+      align-items: flex-end;
+    }
+    
+    .align-base-#{$breakpoint} {
+      align-items: baseline;
+    }
+    
+    .align-center-#{$breakpoint} {
+      align-items: center;
+    }
+    
+    .align-left-#{$breakpoint} {
+      align-items: left;
+    }
+    
+    .align-right-#{$breakpoint} {
+      align-items: right;
+    }
+
+    .text-center-#{$breakpoint} {
+      text-align: center;
+    }
+    
+    .text-left-#{$breakpoint} {
+      text-align: left;
+    }
+    
+    .text-right-#{$breakpoint} {
+      text-align: right;
+    }
+    
+    .text-justify-#{$breakpoint} {
+      text-align: justify;
+    }
+    
+    .text-upper-#{$breakpoint} {
+      text-transform: uppercase;
+    }
+    
+    .text-capital-#{$breakpoint} {
+      text-transform: capitalize;
+    }
+    
+    .text-lower-#{$breakpoint} {
+      text-transform: lowercase;
+    }
+
+    .center-center-#{$breakpoint} {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .center-horizontal-#{$breakpoint} {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .center-vertical-#{$breakpoint} {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .unset-center-#{$breakpoint} {
+      position: relative;
+      top: 0;
+      transform: none;
+    }
+
+    .static-#{$breakpoint} {
+      position: static;
+      top: 0;
+      left: 0;
+      transform: none;
+    }
+  }
+
+}

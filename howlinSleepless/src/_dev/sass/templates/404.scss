@@ -1,0 +1,48 @@
+.page404{
+    background: black;
+    position: relative;
+    height: calc(100vh - 60px);
+}
+.page404__background{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: .7;
+}
+.page404__videoPlaceholder{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.page404__inner{
+    position: relative;
+    display: flex;
+    padding-top: 100px;
+    height: 100%;
+}
+.page404__textWrapper{
+    margin: auto;
+    max-width: 1330px;
+    width: calc(100% - 60px);
+    color: white;
+}
+.page404__eyebrow{
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px;
+    text-align: center;
+}
+.page404__title{
+    margin: 20px auto;
+    text-align: center;
+}
+
+@media only screen and (max-width:900px){
+    .page404__title{
+        font-size: 50px;
+        line-height: 60px;
+    }
+}

@@ -1,0 +1,11 @@
+//Sleepify Starter Theme by Sleepless Media
+//This is the entry file for Sass compilation. Sass globbing is enabled.
+
+@import '_vars/**/**.{scss,css}';
+@import '_mixins/**/**.{scss,css}';
+@import 'globals/**/**.{scss,css}';
+@import 'sleepify/**/**.{scss,css}';
+@import 'snippets/**/**.{scss,css}';
+@import 'sections/**/**.{scss,css}';
+@import 'templates/**/**.{scss,css}'; 
+@import '../../../node_modules/hamburgers/_sass/hamburgers/hamburgers.scss';

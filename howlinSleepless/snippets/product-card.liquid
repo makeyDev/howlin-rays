@@ -1,0 +1,47 @@
+<div class="prodCard">
+  <a
+    class="prodCard__inner"
+    href="{{ _product.url }}"
+  >
+    <div class="prodCard__upper">
+      <div class="prodCard__imageWrapper">
+        <img
+          class="prodCard__mainImage"
+          src="{{ _product.images[0] | img_url: '640x' }}"
+          alt="{{ _product.images[0].alt }}"
+        >
+        {% if _product.images[1] != blank %}
+          <img
+            class="prodCard__secondaryImage"
+            src="{{ _product.images[1] | img_url: '640x' }}"
+            alt="{{ _product.images[1].alt }}"
+          >
+        {% else %}
+          <img
+            class="prodCard__secondaryImage"
+            src="{{ _product.images[0] | img_url: '640x' }}"
+            alt="{{ _product.images[0].alt }}"
+          >
+        {% endif %}
+      </div>
+      {% if _product.tags contains 'sale' or _product.tags contains 'Sale' or _product.tags contains 'SALE' %}
+        <div class="prodCard__saleTag">Sale</div>
+      {% endif %}
+    </div>
+    <div class="prodCard__lower">
+      <div class="prodCard__title">
+        {{ _product.title }}
+      </div>
+      <div class="prodCard__priceRow">
+        {% if _product.compare_at_price > _product.price %}
+          <div class="prodCard__comparePrice">
+            {{ _product.compare_at_price | money }}
+          </div>
+        {% endif %}
+        <div class="prodCard__price">
+          {{ _product.price | money }}
+        </div>
+      </div>
+    </div>
+  </a>
+</div>

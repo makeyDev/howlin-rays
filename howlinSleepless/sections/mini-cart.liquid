@@ -1,0 +1,130 @@
+<section class="mini-cart" data-freeship="{{ settings.free_ship | times: 100 }}">
+  <div class="mini-cart__bg"></div>
+  <div class="mini-cart__content">
+    <div class="mini-cart__header d-flex align-center justify-between">
+      <div class="intro d-flex align-center">
+        <button class="close">
+          <span class="sr-only">Close Mini-Cart</span>
+          <img src="{{ 'icon-close.svg' | asset_url }}" alt="">
+        </button>
+        <h2 class="heading--four">My Cart</h2>
+      </div>
+      <a href="/cart" class="trans eyebrow no-dec eyebrow--sm eyebrow--border"> View Cart </a>
+    </div>
+    <div class="mini-cart__ship text-center">
+      <span class="title title--unfill"
+        >You are <span class="free-count">{{ settings.free_ship | times: 100 | money }}</span> away from free shipping</span
+      >
+      <span class="title title--fill">Congratulations, you've got free shipping!</span>
+      <div class="shipping-bar">
+        <div class="shipping-bar--progress"></div>
+      </div>
+    </div>
+    <div class="mini-cart__list">
+      {% if cart.empty? == true %}
+        <h3 class="text-center">Cart is empty</h3>
+      {% else %}
+        {% for line_item in cart.items %}
+          <div
+            class="product product--cart d-flex justify-between"
+            data-lineid="{{ forloop.index }}"
+            data-varid="{{ line_item.id }}"
+          >
+            <div class="product__image">
+              <a href="{{ line_item.url | within: collection }}">
+                <img
+                  src="{{ line_item.image.src | img_url: '80x' }}"
+                  srcset="{{ line_item.image.src | img_url: '160x' }} 2x"
+                  alt="{{ line_item.title | escape }}"
+                >
+              </a>
+            </div>
+            <div class="product__info">
+              <div class="title d-flex">
+                <h3 class="heading--four d-flex justify-between">
+                  <a class="no-dec trans" href="{{ line_item.url | within: collection }}">
+                    {{ line_item.product.title }}
+                  </a>
+                  <button class="remove-product trans">
+                    <span class="sr-only">Remove</span>
+                    <img src="{{ 'icon-close.svg' | asset_url }}" alt="">
+                  </button>
+                </h3>
+                {% if line_item.options_with_values[0].name != 'Title' %}
+                  {% for option in line_item.options_with_values %}
+                    <div class="var">
+                      <span> {{ option.name }}: {{ option.value }} </span>
+                    </div>
+                  {% endfor %}
+                {% endif %}
+                {% comment %} {% if line_item.variant != blank and line_item.variant.title != 'Default Title' %}<span class="var">{{ line_item.variant.title }} </span>{% endif %} {% endcomment %}
+
+                {% if line_item.selling_plan_allocation.selling_plan.name != blank %}
+                  <span class="delivery">{{ line_item.selling_plan_allocation.selling_plan.name }}</span>
+                {% endif %}
+                <span class="unit-price">
+                  {{ line_item.price | money }}
+                </span>
+              </div>
+              <div class="actions d-flex align-center justify-between">
+                <div class="action action--qty">
+                  <div class="qty d-flex align-center">
+                    <button class="js-qty js-qty--mini js-qty--minus trans">
+                      <span class="sr-only">Decrease</span>
+                    </button>
+                    <input
+                      type="text"
+                      value="{{ line_item.quantity }}"
+                      min="1"
+                      type="number"
+                      class="qty-val"
+                    >
+                    <button class="js-qty js-qty--mini js-qty--plus trans">
+                      <span class="sr-only">Increase</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="price">
+                  {{ line_item.final_line_price | money }}
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+    <div class="mini-cart__footer">
+      <div class="inner">
+        <div class="sub-total d-flex justify-between">
+          <span class="label">Subtotal</span>
+          <span class="total">{{ cart.total_price | money }}</span>
+        </div>
+        <div class="disclaimer">Discount codes are entered and calculated at checkout</div>
+        <a href="/checkout" class="minicart__cartButton btn btn--white"> View Cart </a>
+        <a href="/checkout" class="minicart__chekoutButton btn btn--red"> Checkout Now </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Setup free-shipping bar %
+  jQuery(document).ready(function ($) {
+    var totalShip = parseInt('{{ settings.free_ship | times: 100 }}');
+    var currentShip = parseInt('{{ cart.items_subtotal_price }}');
+
+    var awayShip = totalShip - currentShip;
+    var shipPercent = (currentShip / totalShip) * 100;
+
+    if (shipPercent >= 100) {
+      $('.shipping-bar--progress').css('width', '100%');
+      $('.mini-cart__ship').addClass('is-free');
+    } else {
+      if ($('.mini-cart__free').hasClass('is-free')) {
+        $('.mini-cart__ship').removeClass('is-free');
+      }
+      $('.free-count').text(formatter.format(awayShip / 100));
+      $('.shipping-bar--progress').css('width', shipPercent + '%');
+    }
+  });
+</script>

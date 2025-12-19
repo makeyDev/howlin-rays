@@ -1,0 +1,106 @@
+.articleHeaderRow{
+    display: flex;
+    width: calc(100% - 60px);
+    margin: auto;
+    max-width: 960px;
+    color: white;
+    justify-content: space-between;
+    margin-top: 60px;
+    margin-bottom: 20px;
+}
+.articleHeaderRow__author{
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+}
+.articleHeaderRow__share{
+    display: flex;
+}
+.articleNew__socialLabel{
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    margin-right: 5px;
+}
+.articleNew__socialShare{
+    margin-left: 15px;
+}
+.articleNew__socialButton{
+    width: 20px;
+}
+.articleRecommended{
+    width: calc(100% - 60px);
+    max-width: 1330px;
+    margin: auto;
+    margin-top: 100px;
+    padding-top: 40px;
+    border-top: 2px dashed white;
+}
+.articleRecommended__upper{
+    display: flex;
+    justify-content: space-between;
+}
+.articleRecommended__title{
+    font-size: 80px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+}
+.articleRecommended__grid{
+    margin-top: 40px;
+    display: grid;
+    grid-column-gap: 10px;
+    grid-template-columns: calc((100% - 30px) / 4) calc((100% - 30px) / 4) calc((100% - 30px) / 4) calc((100% - 30px) / 4);
+}
+
+@media only screen and (max-width:900px){
+    .article .pageHero__content{
+        margin-top: -25px;
+    }
+    .article .pageHero__title{
+        font-size: 30px;
+        line-height: 35px;
+    }
+    .articleHeaderRow{
+        margin-top: 40px;
+        flex-direction: column;
+    }
+    .articleHeaderRow__authorWrapper{
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .articleHeaderRow__share{
+        margin: auto;
+    }
+    .article .pageContent__whiteBox{
+        width: calc(100% - 60px);
+        padding: 40px;
+    }
+    .articleRecommended__upper{
+        flex-direction: column;
+    }
+    .articleRecommended__title{
+        font-size: 40px;
+    line-height: 50px;
+    text-align: center;
+    }
+    .articleRecommended__linkWrapper{
+        margin-top: 30px;
+    }
+    .articleRecommended__grid{
+        grid-template-columns: 100%;
+        grid-row-gap: 30px;
+        max-width: 400px;
+        margin: auto;
+        margin-top: 40px;
+    }
+}

@@ -1,0 +1,158 @@
+<div
+  class="homeHero"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="height:{{ section.settings.bannerHeight--range }}px;"
+>
+  {% if section.settings['topBorder--checkbox'] %}
+    <div
+      class="homeHero__topBorder"
+      style="background-image:url(https://howlinrays.com/cdn/shop/files/Rectangle_28_1600x.png?v=1718056760);"
+    ></div>
+  {% endif %}
+  <div class="homeHero__background">
+    <div
+      class="homeHero__videoWrapper"
+      data-video="{{ section.settings.video }}"
+    >
+      <img
+        class="homeHero__videoPlaceholder"
+        src="{{ section.settings.videoPlaceholder--image_picker | img_url: '1600x' }}"
+        alt="{{ section.settings.videoPlaceholder--image_picker.alt }}"
+      >
+      <div class="homeHero__videoContianer"></div>
+    </div>
+  </div>
+  <div class="homeHero__inner">
+    <div class="homeHero__content">
+      {% if section.index0 == 0 %}
+        <h1 class="homeHero__title text--display text--size120">
+          {{ section.settings.title }}
+        </h1>
+      {% else %}
+        <h3 class="homeHero__title text--display text--size120">
+          {{ section.settings.title }}
+        </h3>
+      {% endif %}
+      {% if section.settings['text--textarea'] != blank %}
+        <div class="homeHero__text">
+          {{ section.settings['text--textarea'] }}
+        </div>
+      {% endif %}
+      {% if section.settings['buttonLink--url'] != blank %}
+        <a
+          class="homeHero__button btn btn--white"
+          href="{{ section.settings.buttonLink--url }}"
+        >
+          {{ section.settings.buttonText }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+  <button
+    class="homeHero__muteToggle"
+    data-video-mute
+    aria-label="toggle mute and unmute on banner video"
+  >
+    <img
+      class="homeHero__muteIcon"
+      src="{{ section.settings.muteIcon--image_picker | img_url: '50x' }}"
+      alt="{{ section.settings.muteIcon--image_picker.alt }}"
+    >
+    <img
+      class="homeHero__unmuteIcon"
+      src="{{ section.settings.unmuteIcon--image_picker | img_url: '50x' }}"
+      alt="{{ section.settings.unmuteIcon--image_picker.alt }}"
+      style="display:none;"
+    >
+  </button>
+  {% if section.settings['bottomBorder--checkbox'] %}
+    <div
+      class="homeHero__bottomBorder"
+      style="background-image:url(https://howlinrays.com/cdn/shop/files/Rectangle_28_1600x.png?v=1718056760);"
+    ></div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Home Hero",
+  "settings": [
+    {
+      "id": "bannerHeight--range",
+      "type": "range",
+      "label": "Hero Height",
+      "min": 300,
+      "max": 1000,
+      "default": 850,
+      "unit": "px",
+      "step": 10
+    },
+    {
+      "id": "topBorder--checkbox",
+      "type": "checkbox",
+      "label": "Top Border"
+    },
+    {
+      "id": "video",
+      "type": "text",
+      "label": "Video"
+    },
+    {
+      "id": "videoPlaceholder--image_picker",
+      "type": "image_picker",
+      "label": "Video Placeholder Image",
+      "info": "image size - 1600px wide : 940px tall"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "text--textarea",
+      "type": "textarea",
+      "label": "Text"
+    },
+    {
+      "id": "buttonLink--url",
+      "type": "url",
+      "label": "Button Link"
+    },
+    {
+      "id": "buttonText",
+      "type": "text",
+      "label": "Button Text"
+    },
+    {
+      "id": "muteIcon--image_picker",
+      "type": "image_picker",
+      "label": "Mute Icon",
+      "info": "image size - 50px wide : 50px tall"
+    },
+    {
+      "id": "unmuteIcon--image_picker",
+      "type": "image_picker",
+      "label": "Unmute Icon",
+      "info": "image size - 50px wide : 50px tall"
+    },
+    {
+      "id": "bottomBorder--checkbox",
+      "type": "checkbox",
+      "label": "Bottom Border"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Hero"
+    }
+  ]
+}
+{% endschema %}

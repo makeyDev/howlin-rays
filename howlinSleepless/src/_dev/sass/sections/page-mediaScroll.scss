@@ -1,0 +1,28 @@
+.mediaScroll__slider.swiper-wrapper{
+-webkit-transition-timing-function:linear!important;    transition-timing-function:linear!important; 
+position: relative;
+}
+.mediaScroll__title{
+    font-size: 25px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 35px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+    text-align: center;
+    width: calc(100% - 60px);
+    max-width: 1330px;
+    margin: auto;
+    margin-bottom: 50px;
+}
+
+@media only screen and (max-width:900px){
+    .mediaScroll__inner{
+        margin-top: -30px;
+    }
+    .mediaScroll__title{
+        font-size: 17px;
+        line-height: 20px;
+    }
+}

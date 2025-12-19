@@ -1,0 +1,95 @@
+<section class="blog__list">
+  <div class="container">
+
+    <div class="article__wrap d-flex">
+      <div class="blog__tags">
+        <div class="desktop-wrap">
+          <ul class="d-flex align-center justify-center list-reset">
+            <li {% unless current_tags != blank %}class="active"{% endunless %}>
+              <a href="/blogs/news">View All</a>
+            </li>
+            {% for tag in blogs['news'].all_tags %}
+              <li {% if current_tags contains tag %}class="active"{% endif %}>
+                <a href="/blogs/news/tagged/{{ tag | handleize }}">
+                  {{ tag }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="mobile-wrap">
+          <div class="form__group">
+            <label class="sr-only">Choose Category</label>
+            <select>
+              <option {% unless current_tags != blank %}selected disabled {% endunless %} value="/blogs/news">View All</option>
+              {% for tag in blogs['news'].all_tags %}
+               <option {% if current_tags contains tag %}selected disabled{% endif %}  value="/blogs/news/tagged/{{ tag | handleize }}">
+                 {{ tag }}
+               </option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {%- paginate blog.articles by section.settings.posts_per_page -%}
+        {% for article in blog.articles %}
+          {% render 'default-article', data: article %}
+        {% endfor %}
+        
+        <div class="d-flex justify-between blog__toolbar">
+          <div class="page-count d-flex align-center">
+            Showing {{ paginate.current_offset | plus: 1 }}-{% if paginate.next %}{{ paginate.current_offset | plus: paginate.page_size }}{% else %}{{ paginate.items }}{% endif %} of {{ paginate.items }} items
+          </div>
+          <div class="pagination">
+            <div class="container">
+              <ul class="d-flex list-reset align-center">
+                {%- if paginate.previous -%}
+                  <li>
+                    <a href="{{ paginate.previous.url }}" class="arrow arrow--prev">
+                      <span class="sr-only">Previous Page</span>
+                      <img src="{{ 'icon-chevron-left-black.svg' | asset_url }}" alt="" />
+                    </a>
+                  </li>
+                {%- endif -%}
+                {% for part in paginate.parts %}
+                  <li {% if part.title == paginate.current_page %}class="current"{% endif %}>
+                    {% if part.is_link %}
+                    {{ part.title | link_to: part.url}}
+                  {% else %}
+                    <span class="num">{{ part.title }}</span> 
+                  {% endif %}
+                  </li> 
+                {% endfor %}
+                {%- if paginate.next -%}
+                  <li>
+                    <a href="{{ paginate.next.url }}" class="arrow arrow--next">
+                      <span class="sr-only">Next Page</span>
+                      <img src="{{ 'icon-chevron-right-black.svg' | asset_url }}" alt="" />
+                    </a>
+                  </li>
+                {%- endif -%}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      {% endpaginate %}
+    </div>
+    
+  </div>
+</section>
+
+{% schema %}
+{
+	"name": "Blog List",
+  "settings": [
+    {
+      "id": "posts_per_page", 
+      "type": "number",
+      "label": "Articles / Page",
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

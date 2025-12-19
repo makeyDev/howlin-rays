@@ -1,0 +1,87 @@
+<section class="customer customer--login customer--red">
+  <div class="cart__background">
+    <div class="cart__backgroundFlex">
+      <img
+        class="cart__backgroundImage cart__backgroundImage--left"
+        src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/flower_973bbc98-2b1f-4af8-acae-4aae08e1291c.png?v=1725470358"
+        alt="illustration of a burning rose with a smiley face center"
+      >
+      <img
+        class="cart__backgroundImage cart__backgroundImage--right"
+        src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/flower_973bbc98-2b1f-4af8-acae-4aae08e1291c.png?v=1725470358"
+        alt="illustration of a burning rose with a smiley face center"
+      >
+    </div>
+  </div>
+
+  <div class="container" id="login">
+    <div class="customer__heading">
+      <h1>Sign In</h1>
+    </div>
+    <div class="customer__content">
+      <div class="customer__form">
+        {% form 'customer_login' %}
+          {{ form_errors | default_errors }}
+
+          <div class="form__group">
+            <label class="sr-only" for="email">Email</label>
+            <input type="email" placeholder="Email" name="customer[email]">
+          </div>
+
+          <div class="form__group">
+            <label class="sr-only" for="password">Password</label>
+            <input type="password" placeholder="Password" name="customer[password]">
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn--red">Sign In</button>
+            <div class="customer__actionFlex">
+              <div><a href="#" onclick="showRecoverPasswordForm();return false;">Forgot Password?</a></div>
+              <div class="customer__actionSeperator">|</div>
+              <div><a href="/account/register">Create Account</a></div>
+            </div>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+  <div class="container" id="reset" style="display: none;">
+    <div class="customer__heading">
+      <h1>Forgot Password?</h1>
+    </div>
+    <div class="customer__content">
+      <div class="customer__form">
+        {% form 'recover_customer_password' %}
+          {{ form.errors | default_errors }}
+          <div class="form__group">
+            <label for="email" class="large sr-only">Email</label>
+            <input type="email" value="" size="30" name="email" placeholder="Email" id="recover-email" class="large">
+          </div>
+          <p class="text-center">We’ll send you an email to reset your password</p>
+          <div class="actions d-flex justify-center">
+            <button type="submit" class="btn btn--red">Send Email</button>
+            <div class="customer__actionFlex">
+              <div><a href="#" onclick="hideRecoverPasswordForm();return false;">Cancel</a></div>
+            </div>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="text/javascript">
+  function showRecoverPasswordForm() {
+    document.getElementById('reset').style.display = 'block';
+    document.getElementById('login').style.display = 'none';
+  }
+
+  function hideRecoverPasswordForm() {
+    document.getElementById('reset').style.display = 'none';
+    document.getElementById('login').style.display = 'block';
+  }
+
+  if (window.location.hash == '#recover') {
+    showRecoverPasswordForm();
+  }
+</script>

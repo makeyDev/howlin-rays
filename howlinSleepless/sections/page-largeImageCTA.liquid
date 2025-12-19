@@ -1,0 +1,104 @@
+<div
+  class="pageImageCTA"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="pageImageCTA__inner">
+    <div class="pageImageCTA__imageSide">
+      <div class="pageImageCTA__imageWrapper">
+        <img
+          class="pageImageCTA__image"
+          src="{{ section.settings.image--image--image_picker | img_url: '1976x' }}"
+          alt="{{ section.settings.image--image--image_picker.alt }}"
+        >
+      </div>
+    </div>
+    <div class="pageImageCTA__textSide">
+      <div class="pageImageCTA__textWrapper">
+        <div class="pageImageCTA__title text--display">
+          {{ section.settings.title }}
+        </div>
+        {% if section.settings['text--richtext'] != blank %}
+          <div class="pageImageCTA__text">
+            {{ section.settings['text--richtext'] }}
+          </div>
+        {% endif %}
+        {% if section.settings['buttonLink--url'] != blank %}
+          <a
+            class="btn btn--white pageImageCTA__button"
+            href="{{ section.settings.buttonLink--url }}"
+          >
+            {{ section.settings.buttonText }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page Wide Image CTA",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "image--image--image_picker",
+      "type": "image_picker",
+      "label": "Image",
+      "info": "image size - 1976px wide : 934px tall"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "text--richtext",
+      "type": "richtext",
+      "label": "Text"
+    },
+    {
+      "id": "buttonLink--url",
+      "type": "url",
+      "label": "Button Link"
+    },
+    {
+      "id": "buttonText",
+      "type": "text",
+      "label": "Button Text"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Wide Image CTA"
+    }
+  ]
+}
+{% endschema %}

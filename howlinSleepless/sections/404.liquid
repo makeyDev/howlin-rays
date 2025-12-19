@@ -1,0 +1,50 @@
+<div class="page404">
+  <div class="page404__background">
+    <img
+      class="page404__videoPlaceholder"
+      src="{{ section.settings.videoPlaceholder--image_picker | img_url: '1600x' }}"
+      alt="{{ section.settings.videoPlaceholder--image_picker.alt }}"
+    >
+    <div class="homeHero__videoContianer"></div>
+  </div>
+  <div class="page404__inner">
+    <div class="page404__textWrapper">
+      <div class="page404__eyebrow">
+        {{ section.settings.eyebrow }}
+      </div>
+      <h1 class="page404__title text--display text--size120">
+        {{ section.settings.title }}
+      </h1>
+      <a
+        class="btn btn--white page404__btn"
+        href="/"
+      >
+        Go Home
+      </a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "404",
+  "settings": [
+    {
+      "id": "videoPlaceholder--image_picker",
+      "type": "image_picker",
+      "label": "Video Placeholder",
+      "info": "image size - 1600px wide : 950px tall"
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Eyebrow"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    }
+  ]
+}
+{% endschema %}

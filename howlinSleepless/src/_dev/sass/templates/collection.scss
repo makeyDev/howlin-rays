@@ -1,0 +1,235 @@
+.collection {
+  &__wrap {
+    padding: 60px 0;
+
+    @include md {
+      padding: 30px 0;
+    }
+  }
+
+  &__sidebar {
+    width: 250px;
+
+    @include lg {
+      width: 200px;
+    }
+
+    @include md {
+      width: 100%;
+    }
+
+    .boost-pfs-filter-refine-by-items {
+      .boost-pfs-filter-button {
+        color: $black !important;
+      }
+
+      .refine-by-item {
+        display: inline-block !important;
+        border: 1px solid $black !important;
+        font-size: 12px !important;
+        padding: 8px 10px 8px 8px !important;
+        margin-right: 5px !important;
+        margin-bottom: 5px !important;
+        float: none !important;
+        width: auto !important;
+        position: relative;
+        text-decoration: none;
+
+        button {
+          line-height: 1 !important;
+
+          &::after,
+          &::before {
+            width: 10px !important;
+            top: 14px !important;
+            right: 8px !important;
+          }
+        }
+
+        span {
+          font-size: 12px !important;
+          line-height: 1 !important;
+          font-weight: 400 !important;
+        }
+      }
+
+      .refine-by-option {
+        display: none;
+      }
+    }
+  }
+
+  &__mobile {
+    display: none;
+
+    @include md {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+      width: 100vw;
+      margin-left: 50%;
+      transform: translateX(-50%);
+      position: relative;
+      z-index: 99;
+    }
+
+    .boost-pfs-filter-top-sorting,
+    .boost-pfs-filter-tree-mobile-button {
+      width: 50%;
+      border-top: 1px solid $grey;
+      border-bottom: 1px solid $grey;
+      font-family: $font-primary;
+      font-size: 14px;
+    }
+
+    .boost-pfs-filter-tree-mobile-button {
+      button {
+        font-family: $font-primary;
+        font-size: 14px;
+
+        &::before {
+          height: 14px;
+          width: 18px;
+          background: url( 'icon-filter.svg' ) center no-repeat;
+        }
+      }
+    }
+
+    .boost-pfs-filter-top-sorting {
+      border-right: 1px solid $grey;
+
+      button {
+        font-size: 14px;
+        line-height: 20px;
+        height: 44px;
+        width: 100%;
+        padding: 12px 15px;
+        text-align: left;
+        font-family: $font-primary;
+        appearance: none;
+        background: url( 'icon-triangle-down.svg' ) calc( 100% - 10px ) center no-repeat;
+        
+        span {
+          overflow: visible;
+
+          &::after {
+            display: none;
+          }
+        }
+      }
+
+      .boost-pfs-filter-filter-dropdown {
+        border: 1px solid $grey;
+        border-top: none;
+        z-index: 999;
+        width: 100%;
+
+        li {
+          padding: 5px 10px;
+
+          a {
+            font-size: 14px;
+          }
+        }
+      }
+
+      .label {
+        display: none;
+      }
+    }
+  }
+
+  &__list {
+    width: calc( 100% - 300px );
+
+    @include lg {
+      width: calc( 100% - 250px );
+    }
+
+    @include md {
+      width: 100%;
+    }
+
+    .boost-pfs-filter-products {
+      margin: 0 -10px;
+
+      .product {
+        width: calc( 100% / 3 );
+        padding: 0 10px;
+        margin-bottom: 30px;
+
+        @include md {
+          width: calc( 100% / 2 );
+        }
+      }
+    }
+  }
+
+  &__header {
+    width: 100%;
+    margin-bottom: 20px;
+
+    @include md {
+      display: none;
+    }
+
+    .coll-count {
+      .boost-pfs-filter-total-product {
+        line-height: unset;
+
+        span {
+          margin: 0;
+        }
+      }
+    }
+
+    .boost-pfs-filter-top-sorting {
+      .boost-pfs-filter-top-sorting-wrapper {
+        font-family: $font-primary;
+        border: 1px solid $black;
+        border-radius: 0;
+        display: block;
+        width: 100%;
+        appearance: none;
+        padding: 5px 30px 5px 10px;
+        background: url( 'icon-triangle-down.svg' ) calc( 100% - 10px ) center no-repeat;
+        
+        span {
+          &::after {
+            display: none;
+          }
+        }
+      }
+
+      .boost-pfs-filter-filter-dropdown {
+        border: 1px solid $black;
+        padding: 15px 20px;
+        margin-top: -1px;
+
+        @include md {
+          margin-top: 0;
+        }
+
+        li {
+          padding: 5px 0;
+
+          &:last-child,
+          &:first-child {
+            padding: 5px 0;
+          }
+
+          a {
+            font-size: 14px;
+          }
+        }       
+      }
+    }
+  }
+
+  &__pagination {
+    width: 100%;
+    border-top: 1px solid $grey;
+    padding-top: 40px;
+    margin-top: 40px;
+  }
+}

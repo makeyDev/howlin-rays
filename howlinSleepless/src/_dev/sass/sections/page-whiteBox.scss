@@ -1,0 +1,100 @@
+.whiteBox__box{
+    width: calc(100% - 60px);
+    max-width: 1330px;
+    margin: auto;
+    padding: 80px;
+    background: white;
+    border: 2px solid black;
+    box-shadow: 2px 2px 0px black;
+}
+.whiteBox__content{
+    display: flex;
+    justify-content: space-between;
+}
+.whiteBox__content--mirror{
+    flex-direction:row-reverse;
+}
+.whiteBox__imageSide{
+    width: calc((100% - 80px) / 2);
+    display: flex;
+}
+.whiteBox__imageWrapper{
+    margin: auto 0;
+}
+.whiteBox__textSide{
+    width: calc((100% - 80px) / 2);
+    display: flex;
+}
+.whiteBox__textWrapper{
+    margin: auto 0;
+}
+.whiteBox__title{
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 50px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: Display;
+    border-bottom: 2px dashed #E92827;
+    padding-bottom: 25px;
+}
+.whiteBox__text{
+    margin: 30px 0;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 26px;
+}
+.whiteBox__mainButton{
+    width: max-content;
+    margin-left: 0;
+}
+.whiteBox__secondTitle{
+    margin-top: 30px;
+    border-top: 2px dashed #E92827;
+    padding-top: 30px;
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 40px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: Display;
+    margin-bottom: 30px;
+}
+.whiteBox__mainButton{
+    width: max-content;
+    margin-left: 0;
+}
+
+@media only screen and (max-width:900px){
+    .whiteBox__box{
+        width: calc(100% - 30px);
+        padding: 30px;
+    }
+    .whiteBox__content{
+        flex-direction: column !important;
+    }
+    .whiteBox__imageSide{
+        width: 100%;
+    }
+    .whiteBox__imageWrapper{
+        width: 100%;
+        position: relative;
+        height: 0;
+        padding-top: 100%;
+    }
+    .whiteBox__image{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .whiteBox__textSide{
+        width: 100%;
+        margin: 30px 0;
+    }
+}

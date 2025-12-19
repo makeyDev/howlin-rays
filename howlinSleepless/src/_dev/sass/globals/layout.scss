@@ -1,0 +1,31 @@
+.container {
+  width: 100%;
+  max-width: 1230px;
+  margin: 0 auto;
+  padding: 0 15px;
+
+  &--md {
+    max-width: 1180px;
+  }
+
+  &--sm {
+    max-width: 980px;
+  }
+
+  @include xl {
+    max-width: $screen-lg-max - 40px;
+  }
+
+  @include lg {
+    max-width: $screen-md-max - 40px;
+  }
+
+  @include md {
+    max-width: $screen-sm-max - 40px;
+  }
+
+  @include sm {
+    max-width: $screen-xs-max - 40px;
+    padding: 0 20px;
+  }
+}

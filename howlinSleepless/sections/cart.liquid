@@ -1,0 +1,226 @@
+{% if cart.empty? == false %}
+  <section
+    class="cart"
+    {% if settings.free_ship != blank %}
+      data-freeship="{{ settings.free_ship | times: 100 }}"
+    {% endif %}
+  >
+    <div class="cart__background">
+      <div class="cart__backgroundFlex">
+        <img
+          class="cart__backgroundImage cart__backgroundImage--left"
+          src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/flower_973bbc98-2b1f-4af8-acae-4aae08e1291c.png?v=1725470358"
+          alt="illustration of a burning rose with a smiley face center"
+        >
+        <img
+          class="cart__backgroundImage cart__backgroundImage--right"
+          src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/flower_973bbc98-2b1f-4af8-acae-4aae08e1291c.png?v=1725470358"
+          alt="illustration of a burning rose with a smiley face center"
+        >
+      </div>
+    </div>
+
+    <div class="cart__container container">
+      <div class="cart__inner inner">
+        <div class="cart__heading">
+          <h1 class="cart__title">{{ section.settings.header }} ( {{ cart.item_count }} )</h1>
+          <a class="cart__continueLink" href="/"> Continue Shopping </a>
+        </div>
+
+        <div class="cart__whiteBox">
+          <div class="cart__whiteBoxInner">
+            <div class="cart__table">
+              <table class="cart-table">
+                <thead>
+                  <tr class="cart-row desktop-only">
+                    <th scope="col" class="text-left" width="40%">
+                      <span class="eyebrow eyebrow--sm">Product</span>
+                    </th>
+                    <th scope="col">
+                      <span class="eyebrow eyebrow--sm">Quantity</span>
+                    </th>
+                    <th scope="col" class="text-right">
+                      <span class="eyebrow eyebrow--sm">Total</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for line_item in cart.items %}
+                    <tr
+                      class="cart-row"
+                      data-varid="{{ line_item.variant_id }}"
+                      data-lineid="{{ line_item.id }}"
+                      data-linenum="{{ forloop.index }}"
+                    >
+                      <td class="col col__product" width="40%">
+                        <div class="d-flex">
+                          <div class="product__image">
+                            <a href="{{ line_item.url | within: collection }}">
+                              <img
+                                src="{{ line_item.image.src | img_url: '80x' }}"
+                                srcset="{{ line_item.image.src | img_url: '160x' }} 2x"
+                                alt="{{ line_item.title | escape }}"
+                              >
+                            </a>
+                          </div>
+                          <div class="title">
+                            <h3 class="heading--five">
+                              <a class="no-dec trans" href="{{ line_item.url | within: collection }}">
+                                {{ line_item.product.title }}
+                              </a>
+                            </h3>
+                            <div class="col__price">
+                              {{ line_item.price | money }}
+                            </div>
+                            {% if line_item.options_with_values[0].name != 'Title' %}
+                              {% for option in line_item.options_with_values %}
+                                <div class="var">
+                                  <span> {{ option.name }}: {{ option.value }} </span>
+                                </div>
+                              {% endfor %}
+                            {% endif %}
+                            {% comment %} {% if line_item.variant != blank and line_item.variant.title != 'Default Title' %}<span class="var">{{ line_item.variant.title }} </span>{% endif %} {% endcomment %}
+
+                            {% if line_item.selling_plan_allocation.selling_plan.name != blank %}
+                              <span class="delivery">{{ line_item.selling_plan_allocation.selling_plan.name }}</span>
+                            {% endif %}
+                            <div class="actions">
+                              <a href="#" class="remove-product trans">Remove</a>
+                            </div>
+                          </div>
+                          <div class="mobile-stuff">
+                            <div class="section d-flex align-center">
+                              <span class="label">Qty:</span>
+                              <div class="qty d-flex align-center">
+                                <button class="js-qty js-qty--cart js-qty--minus trans">
+                                  <span class="sr-only">Decrease</span>
+                                </button>
+                                <input
+                                  sm-rc-quantity-selector
+                                  type="text"
+                                  value="{{ line_item.quantity }}"
+                                  min="1"
+                                  type="number"
+                                  class="qty-val"
+                                >
+                                <button class="js-qty js-qty--cart js-qty--plus trans">
+                                  <span class="sr-only">Increase</span>
+                                </button>
+                              </div>
+                            </div>
+                            <div class="section d-flex">
+                              <span class="label">Price:</span>
+                              <span class="data">{{ line_item.price | money }}</span>
+                            </div>
+                            <div class="section section--total d-flex">
+                              <span class="label">Total:</span>
+                              <span class="data">{{ line_item.final_line_price | money }}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+
+                      <td class="col col__qty  text-center">
+                        <div class="col__qtyInner">
+                          <div class="qty d-flex align-center">
+                            <button class="js-qty js-qty--cart js-qty--minus trans">
+                              <span class="sr-only">Decrease</span>
+                            </button>
+                            <input
+                              sm-rc-quantity-selector
+                              type="text"
+                              value="{{ line_item.quantity }}"
+                              min="1"
+                              type="number"
+                              class="qty-val"
+                            >
+                            <button class="js-qty js-qty--cart js-qty--plus trans">
+                              <span class="sr-only">Increase</span>
+                            </button>
+                          </div>
+                          <a href="#" class="remove-product trans"
+                            ><span>Remove</span
+                            ><img
+                              class="remove-product__icon"
+                              src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/delete.png?v=1725474853"
+                              alt="trash can icon"
+                          ></a>
+                        </div>
+                      </td>
+                      <td class="col col__total text-right">
+                        {{ line_item.final_line_price | money }}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="cart__footer d-flex justify-between">
+              <div class="totals">
+                <div class="total d-flex justify-between">
+                  <h3 class="cart__subtotalLable heading--five">Subtotal</h3>
+                  <h3 class="cart__subtotal heading--five total-money">
+                    {{ cart.total_price | money }}
+                  </h3>
+                </div>
+                <div class="disclaimer">Taxes, shipping and discount codes are entered and calculated at checkout.</div>
+                <script
+                  src="https://cdn.shoppinggives.com/cc-utilities/shopify-cart.js?store-id=7fd37507-3388-446c-8a9f-3a0fb041189f&template-type=0"
+                ></script>
+                <div class="checkout">
+                  <a href="/checkout" class="btn btn--red"> Check Out </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% else %}
+  <section class="cart cart--empty d-flex align-center justify-center text-center">
+    <div class="cart__background">
+      <div class="cart__backgroundFlex">
+        <img
+          class="cart__backgroundImage cart__backgroundImage--left"
+          src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/flower_973bbc98-2b1f-4af8-acae-4aae08e1291c.png?v=1725470358"
+          alt="illustration of a burning rose with a smiley face center"
+        >
+        <img
+          class="cart__backgroundImage cart__backgroundImage--right"
+          src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/flower_973bbc98-2b1f-4af8-acae-4aae08e1291c.png?v=1725470358"
+          alt="illustration of a burning rose with a smiley face center"
+        >
+      </div>
+    </div>
+    <div class="cart__container container container--md">
+      <div class="cart__inner inner ">
+        <h1 class="cart__title heading--two">Your Swag Bag is Empty</h1>
+        <a href="{{ section.settings.btn_url }}" class="btn btn--white"> Continue Shopping </a>
+        <div class="cart__accountHeader">Have an Account?</div>
+        <div class="cart__accountText"><a href="/account">Log in</a> to checkout faster.</div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Cart Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "header",
+      "label": "header",
+      "default": "YOUR CART"
+    },
+    {
+      "type": "text",
+      "id": "taxes",
+      "label": "Taxes Message"
+    }
+  ]
+}
+{% endschema %}

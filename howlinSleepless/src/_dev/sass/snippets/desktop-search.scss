@@ -1,0 +1,60 @@
+.desktop-search {
+  position: relative;
+  display: none;
+
+  .absolute-wrap {
+    background: $white;
+    padding: 50px 0;
+    width: 100%;
+    z-index: 1;
+    border-top: 1px solid $grey;
+    border-bottom: 1px solid $grey;
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    @include sm {
+      padding: 50px 0 20px 0;
+    }
+  }
+
+  &__wrap {
+    max-width: 860px;
+    margin: 0 auto;
+
+    input {
+      &[type="text"] {
+        @extend .text-upper;
+        width: calc( 100% - 180px );
+        padding-left: 40px;
+        height: 48px;
+        border: none;
+        border-bottom: 1px solid $black;
+        border-radius: 0;
+        display: block;
+        appearance: none;
+        font-family: $font-primary;
+        background: url( 'icon-search.svg' ) 0 center no-repeat;
+        background-size: 15px;
+        letter-spacing: .8px;
+        font-size: 12px;
+
+        @include sm {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+      }
+    }
+
+    .btn {
+      font-family: $font-primary;
+      max-width: 150px;
+      font-weight: 500;
+
+      @include sm {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+  }
+}

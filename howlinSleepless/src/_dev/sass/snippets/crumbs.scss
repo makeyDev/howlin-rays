@@ -1,0 +1,32 @@
+#crumbs {
+	width: 100%;
+	margin-bottom: 20px;
+	padding-top: 40px;
+
+	@include md {
+		display: none;
+	}
+
+	li {
+		color: #808080;
+		font-size: 12px;
+
+		a {
+			@extend .no-dec;
+			color: #808080;
+
+			&:hover {
+				color: $black;
+			}
+		}
+
+		&.current {
+			font-weight: 700;
+		}
+
+		.sep {
+			display: block;
+			margin: 0 10px;
+		}
+	}
+}

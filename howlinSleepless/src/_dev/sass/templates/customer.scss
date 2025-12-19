@@ -1,0 +1,263 @@
+.customer {
+  padding: 80px 0;
+
+  &__heading {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+
+    a {
+     @extend %center-vertical;
+     right: 0;
+
+     @include md {
+       display: none;
+     }
+    }
+  }
+
+  &__form {
+    max-width: 500px;
+    margin: 0 auto;
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .actions {
+      span {
+        display: block;
+        width: 100%;
+        margin: 20px 0;
+        text-align: center;
+      }
+    }
+  }
+
+  &--account {
+    .customer {
+      &__orders {
+        width: calc( 100% - 330px );
+
+        @include xl {
+          width: calc( 100% - 280px );
+        }
+
+        @include lg {
+          width: 100%;
+          order: 2;
+        }
+
+        table {
+          width: 100%;
+          border-spacing: 0;
+
+          thead {
+            @include lg {
+              display: none;
+            }
+          }
+
+          .mobile-head {
+            display: none;
+
+            @include lg {
+              display: block;
+              margin-right: 10px;
+            }
+          }
+
+          th,
+          td {
+            padding: 30px 0;
+            border-bottom: 1px solid $grey;
+            text-align: left;
+          }
+
+          td {
+            @include lg {
+              display: flex;
+              flex-wrap: wrap;
+              width: 100%;
+              border-bottom: none;
+              margin-bottom: 5px;
+              padding: 0;
+
+              &:last-child {
+                border-bottom: 1px solid $grey;
+                padding-bottom: 20px;
+                margin-bottom: 20px;
+              }
+
+              .total {
+                display: flex;
+              }
+            }
+          }
+        }
+      }
+
+      &__sidebar {
+        width: 250px;
+        padding-top: 20px;
+
+        @include xl {
+          width: 200px;
+        }
+
+        @include lg {
+          width: 100%;
+          order: 1;
+          margin-bottom: 30px;
+        }
+
+        h2 {
+          margin-bottom: 20px;
+        }
+
+        .address {
+          margin-bottom: 20px;
+
+          span {
+            display: block;
+            margin-bottom: 5px;
+          }
+        }
+      }
+    }
+  }
+
+  &--addresses {
+    .address {
+      padding-bottom: 30px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid $grey;
+
+      h2 {
+        margin-bottom: 10px;
+      }
+
+      &__default {
+        color: $dgrey;
+      }
+
+      &__actions {
+        margin-top: 20px;
+      }
+    }
+  }
+
+  &--order {
+    .customer {
+      &__content {
+        max-width: 500px;
+        margin: 0 auto;
+      }
+    }
+
+    .order {
+      &__placed {
+        padding-bottom: 30px;
+        margin-bottom: 30px;
+        border-bottom: 1px solid $grey;
+      }
+
+      &__addresses {
+        padding-bottom: 30px;
+        margin-bottom: 15px;
+        border-bottom: 1px solid $grey;
+
+        .billing,
+        .shipping {
+          width: calc( 50% - 15px );
+
+          @include sm {
+            width: 100%;
+            margin-bottom: 30px;
+          }
+
+          h2 {
+            margin-bottom: 20px;
+          }
+
+          .status {
+            font-weight: 700;
+            margin-bottom: 10px;
+          }
+
+          span {
+            display: block;
+          }
+        }
+      }
+
+      &__items {
+        table {
+          width: 100%;
+          border-spacing: 0;
+
+          thead {
+            @include sm {
+              display: none;
+            }
+          }
+
+          .mobile-head {
+            display: none;
+
+            @include sm {
+              display: block;
+              margin-right: 10px;
+            }
+          }
+
+          th,
+          td {
+            padding: 15px 0;
+            border-bottom: 1px solid $grey;
+            text-align: left;
+          }
+
+          td {
+            @include sm {
+              display: flex;
+              flex-wrap: wrap;
+              width: 100%;
+              border-bottom: none;
+              margin-bottom: 5px;
+              padding: 0;
+
+              &:last-child {
+                border-bottom: 1px solid $grey;
+                padding-bottom: 15px;
+                margin-bottom: 15px;
+              }
+
+              .theme-money {
+                display: flex;
+              }
+            }
+          }
+
+          tfoot {
+            td {
+              &.label {
+                font-weight: 700;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .mobile-action {
+    display: none;
+
+    @include md {
+      margin-top: 30px;
+      display: block;
+    }
+  }
+}

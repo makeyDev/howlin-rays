@@ -1,0 +1,38 @@
+.btn{
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 2.8px;
+  display: block;
+  font-weight: 700;
+  width: max-content;
+  margin: auto;
+  text-decoration: none;
+  padding: 9px 17px;
+  
+}
+.btn--white{
+  background: black;
+  color: white;
+  box-shadow: 2px 2px 0px white;
+  border: 2px solid white;
+  transition:all .2s;
+  &:hover{
+    background:#e92827;
+  }
+}
+.btn--red{
+  background: #e92827;
+  color: white;
+  box-shadow: 2px 2px 0px black;
+  border: 2px solid black;
+  transition: all .2s;
+  width: 100%;
+  text-align: center;
+  &:hover{
+    color:black;
+    background:transparent;
+  }
+}
+button{
+  font-family: 'Montserrat';
+}

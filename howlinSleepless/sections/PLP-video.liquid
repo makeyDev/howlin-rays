@@ -1,0 +1,51 @@
+{% if collection.metafields.custom.show_video_blade_ %}
+  <div class="prodVideo prodVideo--collection">
+    <div class="prodVideo__inner">
+      <div class="prodVideo__videoWrapper">
+        <img
+          class="prodVideo__placeholderImage"
+          src="{{ collection.metafields.custom.video_placeholder | img_url: '1600x' }}"
+          alt="{{ collection.metafields.custom.video_placeholder.alt }}"
+        >
+        {% if collection.metafields.custom.video_iframe_code != blank %}
+          <div class="prodVideo__videoContainer">
+            {{ collection.metafields.custom.video_iframe_code }}
+          </div>
+        {% endif %}
+      </div>
+      <div class="prodVideo__titleRow">
+        <div class="prodVideo__titleRowInner">
+          <div class="prodVideo__title text--display">
+            {{ collection.metafields.custom.video_title }}
+          </div>
+          {% if collection.metafields.custom.video_button_link != blank %}
+            <a
+              class="prodVideo__button btn btn--white"
+              href="{{ collection.metafields.custom.video_button_link }}"
+            >
+              {{ collection.metafields.custom.video_button_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+      {% if pcollectiont.metafields.custom.video_side_image_one != blank %}
+        <div class="prodVideo__sideImageOneWrapper">
+          <img
+            class="prodVideo__sideImageOne"
+            src="{{ collection.metafields.custom.video_side_image_one | img_url: '800x' }}"
+            alt="{{ collection.metafields.custom.video_side_image_one.alt }}"
+          >
+        </div>
+      {% endif %}
+      {% if collection.metafields.custom.video_side_image_two != blank %}
+        <div class="prodVideo__sideImageTwoWrapper">
+          <img
+            class="prodVideo__sideImageTwo"
+            src="{{ collection.metafields.custom.video_side_image_two | img_url: '500x' }}"
+            alt="{{ collection.metafields.custom.video_side_image_two.alt }}"
+          >
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

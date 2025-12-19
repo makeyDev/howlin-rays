@@ -1,0 +1,102 @@
+.blog {
+  &__tags {
+    width: 100%;
+    padding: 0 15px 40px 15px;
+
+    li {
+      padding: 0 15px;
+
+      &.active {
+        a {
+          font-weight: 700;
+        }
+      }
+
+      a {
+        @extend .eyebrow;
+        display: block;
+      }
+    }
+
+    .desktop-wrap {
+      @include md {
+        display: none;
+      }
+    }
+
+    .mobile-wrap {
+      display: none;
+
+      @include md {
+        display: block;
+      }
+
+      .form{
+        &__group {
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  &__list {
+    padding: 40px 0;
+
+    .article {
+      &__wrap {
+        margin: 0 -15px;
+      }
+    }
+  }
+
+  &__toolbar {
+    width: 100%;
+    padding: 40px 15px 0 15px;
+
+    .page-count {
+      @include sm {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 30px;
+      }
+    }
+
+    .pagination {
+      @include sm {
+        width: 100%;
+      }
+
+      ul {
+        @include sm {
+          justify-content: center;
+        }
+
+        li {
+          padding: 0 5px;
+  
+          &.current {
+            span {
+              border: 1px solid $black;
+              font-weight: 700;
+            }
+          }
+  
+          a,
+          span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 25px;
+            height: 25px;
+            text-align: center;
+            line-height: 1;
+          }
+  
+          .arrow {
+            width: 15px;
+          }
+        }
+      }
+    }
+  }
+}

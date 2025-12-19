@@ -1,0 +1,168 @@
+<div
+  class="homeCrew"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="homeCrew__inner">
+    <div class="homeCrew__titleContainer">
+      <h4 class="homeCrew__title text--display text--size80">
+        {{ section.settings.title }}
+      </h4>
+      {% if section.settings['buttonLink--url'] != blank %}
+        <a
+          class="homeCrew__cta btn btn--white"
+          href="{{ section.settings.buttonLink--url }}"
+        >
+          {{ section.settings.buttonText }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="homeCrew__staticImgWrapper">
+    <img
+      class="homeCrew__staticImage"
+      src="{{ section.settings.staticImage--image_picker | img_url: '600x' }}"
+      alt="{{ section.settings.staticImage--image_picker.alt }}"
+    >
+  </div>
+  <div class="homeCrew__sliderOuterContainer">
+    <div class="homeCrew__sliderContainer">
+      <div class="homeCrew__slider swiper-wrapper">
+        {% for block in section.blocks %}
+          {% if block.type == 'menuItem' %}
+            <div class="homeCrewSlide__container swiper-slide">
+              <div class="homeCrewSlide">
+                <div class="homeCrewSlide__backgroundWrapper">
+                  <img
+                    class="homeCrewSlide__background"
+                    src="{{ block.settings.photo--image_picker | img_url: '2540x' }}"
+                    alt="{{ block.settings.photo--image_picker.alt }}"
+                  >
+                </div>
+                <div class="homeCrewSlide__contentWrapper">
+                  {% if block.settings.crewName != blank %}
+                    <div class="homeCrewSlide__memberName">
+                      {{ block.settings.crewName }}
+                    </div>
+                  {% endif %}
+                  {% if block.settings.description != blank %}
+                    <div class="homeCrewSlide__textWrapper">
+                      <img
+                        class="homeCrewSlide__quoteImg"
+                        src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/quote.png?v=1718214199"
+                        alt="opening quote symbol"
+                      >
+                      <div class="homeCrewSlide__text">{{ block.settings.description }}"</div>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    <div class="homeCrew__sliderControls">
+      <button class="homeCrew__sliderPrevious">
+        <img
+          class="homeCrew__sliderPreviousArrow"
+          src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/previousArrow.png?v=1718213753"
+          alt="previous arrow"
+        >
+      </button>
+      <button class="homeCrew__sliderNext">
+        <img
+          class="homeCrew__sliderNextArrow"
+          src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/nextArrow.png?v=1718213753"
+          alt="next arrow"
+        >
+      </button>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Home Crew",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "buttonLink--url",
+      "type": "url",
+      "label": "Button Link"
+    },
+    {
+      "id": "buttonText",
+      "type": "text",
+      "label": "Button Text"
+    },
+    {
+      "id": "staticImage--image_picker",
+      "type": "image_picker",
+      "label": "Static Image",
+      "info": "image size - 600px wide : 800px tall"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menuItem",
+      "name": "Menu Item",
+      "settings": [
+        {
+          "id": "photo--image_picker",
+          "type": "image_picker",
+          "label": "Photo",
+          "info": "image size - 2530px wide : 1200px tall"
+        },
+        {
+          "id": "crewName",
+          "type": "text",
+          "label": "Crew Name"
+        },
+        {
+          "id": "description",
+          "type": "textarea",
+          "label": "Description"
+        },
+        {
+          "id": "anchorId",
+          "type": "text",
+          "label": "Anchor ID"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Crew"
+    }
+  ]
+}
+{% endschema %}

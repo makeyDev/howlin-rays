@@ -1,0 +1,120 @@
+.form {
+  &__group {
+    margin-bottom: 20px;
+    position: relative;
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      font-family: $font-primary;
+      border: 1px solid $black;
+      border-radius: 0;
+      display: block;
+      width: 100%;
+      appearance: none;
+
+      &:focus {
+        outline: 1px solid $grey;
+      }
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    select {
+      height: 45px;
+      padding: 0 10px;
+    }
+
+    select {
+      background: url( 'icon-triangle-down.svg' ) calc( 100% - 10px ) center no-repeat;
+    }
+
+    textarea {
+      font-family: $font-primary;
+      min-height: 120px;
+      padding: 10px;
+    }
+
+    input {
+      &[type="checkbox"] {
+        height: auto;
+      }
+    }
+
+    // Custom checbox
+    &--check,
+    &--radio {
+      label {
+        display: block;
+        position: relative;
+        padding-left: 25px;
+        cursor: pointer;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+
+        &:hover {
+          input ~ .checkmark {
+            background: rgba( $grey, 1 );
+          }
+        }
+
+        input {
+          position: absolute;
+          opacity: 0;
+          cursor: pointer;
+          height: 0;
+          width: 0;
+
+          &:checked ~ .checkmark {
+            background: $black;
+            border: none;
+
+            &::after {
+              display: block;
+              width: 9px;
+              height: 7px;
+              background: url(  ) center no-repeat;
+              top: 3px;
+              left: 3px;
+            }
+          }
+        }
+
+        .checkmark {
+          @extend %trans;
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 15px;
+          width: 15px;
+          background: transparent;
+          border: 1px solid rgba( $grey, 1 );
+
+          &::after {
+            content: "";
+            position: absolute;
+            display: none;
+          }
+        }
+      }
+    }
+
+    // Custom radio
+    &--radio {
+      label {
+        margin-bottom: 10px;
+        
+        .checkmark {
+          border-radius: 100%; 
+        }
+      }
+    }
+  }
+}

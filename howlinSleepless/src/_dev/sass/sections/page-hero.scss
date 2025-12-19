@@ -1,0 +1,59 @@
+.pageHero__bkg{
+    height: 500px;
+    position: relative;
+    background: black;
+}
+.pageHero__bkgImage{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .7;
+}
+.pageHero__bkgPattern{
+    background: url(https://howlinrays.com/cdn/shop/files/Rectangle_28_1600x.png?v=1718056760);
+    position: absolute;
+    bottom: 0;
+    height: 16px;
+    width: 100%;
+}
+.pageHero__content{
+    margin: auto;
+    width: calc(100% - 60px);
+    max-width: 1330px;
+    text-align: center;
+    color: white;
+    margin-top: -70px;
+    position: relative;
+}
+.pageHero__title{
+    font-size: 90px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 130px;
+    text-transform: uppercase;
+}
+.pageHero__text{
+    margin: auto;
+    margin-top: 60px;
+    max-width: 800px;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 26px;
+}
+
+@media only screen and (max-width:900px){
+    .pageHero__bkg{
+        height: 300px;
+    }
+    .pageHero__content{
+        margin-top: -39px;
+    }
+    .pageHero__title{
+        font-size: 50px;
+        line-height: 60px;
+    }
+    .pageHero__text{
+        margin-top: 40px;
+    }
+}

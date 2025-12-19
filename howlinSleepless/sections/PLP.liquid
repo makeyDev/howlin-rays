@@ -1,0 +1,71 @@
+{% paginate collection.products by 16 %}
+  <div class="colMain">
+    <div class="colMain__inner">
+      <div class="colMain__mobileFilterDrop">
+        <button class="colMain__mobileFilterButton">
+          <img
+            class="colMain__mobileFilterIcon"
+            src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/filter.png?v=1721072096"
+            alt="filter icon"
+          >
+          <span class="colMain__mobileFilterText"> Filter + Sort </span>
+        </button>
+        <div class="colMain__mobileCount">{{ collection.products_count }} products</div>
+      </div>
+      <div class="colMain__filterBar">
+        <div class="colMain__filterFlex">
+          <div class="colMain__filterLabel">FILTER:</div>
+          <div class="colMain__filterWrapper">
+            <select class="colMain__filter colMain__filter--type">
+              <option disabled selected value="false">Type</option>
+              {% for type in collection.all_types %}
+                <option value="{{ collection.url }}?filter.p.product_type={{ type }}">{{ type }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="colMain__filterWrapper">
+            <select class="colMain__filter colMain__filter--availablility">
+              <option disabled selected value="false">Availability</option>
+              <option value="{{ collection.url }}?filter.v.availability=1">In Stock</option>
+              <option value="{{ collection.url }}?filter.v.availability=0">Out of Stock</option>
+            </select>
+          </div>
+          <div class="colMain__filterWrapper">
+            <select class="colMain__filter colMain__filter--price">
+              <option disabled selected value="false">Price</option>
+              <option value="{{ collection.url }}?filter.v.price.lte=10">Less than $10</option>
+              <option value="{{ collection.url }}?filter.v.price.lte=25">Less than $25</option>
+              <option value="{{ collection.url }}?filter.v.price.lte=50">Less than $50</option>
+              <option value="{{ collection.url }}?filter.v.price.lte=100">Less than $100</option>
+              <option value="{{ collection.url }}?filter.v.price.gte=100">More than $100</option>
+            </select>
+          </div>
+        </div>
+        <div class="colMain__sortFlex">
+          <div class="colMain__filterLabel">SORT BY:</div>
+          <div class="colMain__filterWrapper">
+            <select class="colMain__filter colMain__filter--sort">
+              <option selected value="{{ collection.url }}?sort_by=manual">Featured</option>
+              <option value="{{ collection.url }}?sort_by=price-ascending">Price: Low to High</option>
+              <option value="{{ collection.url }}?sort_by=price-descending">Price: High to Low</option>
+              <option value="{{ collection.url }}?sort_by=title-ascending">A-Z</option>
+              <option value="{{ collection.url }}?sort_by=title-descending">Z-A</option>
+              <option value="{{ collection.url }}?sort_by=created-ascending">Oldest to Newest</option>
+              <option value="{{ collection.url }}?sort_by=created-descending">Newest to Oldest</option>
+              <option value="{{ collection.url }}?sort_by=best-selling">Best Selling</option>
+            </select>
+          </div>
+          <div class="colMain__count">{{ collection.products_count }} products</div>
+        </div>
+      </div>
+      <div class="colMain__grid">
+        {% for _product in collection.products %}
+          {% include 'product-card' %}
+        {% endfor %}
+      </div>
+      <div class="colMain__paginationWrapper">
+        {{ paginate | default_pagination }}
+      </div>
+    </div>
+  </div>
+{% endpaginate %}

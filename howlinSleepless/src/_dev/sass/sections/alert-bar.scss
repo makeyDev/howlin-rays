@@ -1,0 +1,23 @@
+.alert-bar {
+  background: $dgrey;
+  padding: 10px 0;
+
+  .container {
+    position: relative;
+
+    .close {
+      &--alert {
+        @extend %center-vertical;
+        right: 15px;
+      }
+    }
+  }
+
+  .alert {
+    font-size: 11px;
+
+    p {
+      margin: 0;
+    }
+  }
+}

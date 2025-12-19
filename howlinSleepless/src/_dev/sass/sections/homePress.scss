@@ -1,0 +1,102 @@
+.homePress{
+    background: #E92827;
+    position: relative;
+}
+.homePress__inner{
+    margin: auto;
+    max-width: 1328px;
+    margin-top: 7px;
+    position: relative;
+    z-index: 2;
+}
+.homePress__titleRow{
+    border-top: 1px dashed white;
+    width: 100%;
+    display: flex;
+    padding-top: 17px;
+    padding-left: 5px;
+}
+.homePress__title{
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.homePress__cta{
+    margin: 0;
+    margin-bottom: auto;
+    margin-top: 14px;
+    margin-left:18px;
+}
+.homePress__lower{
+    display: flex;
+    width: calc(100% - 60px);
+    margin: auto;
+    max-width: 1330px;
+    margin-top: 65px;
+    justify-content: space-between;
+    padding-left: 10px;
+    position: relative;
+}
+.homePress__spinImage{
+    width: 200px;
+}
+.homePress__sliderContainer{
+    width: calc((100% - 270px) + ((100vw - 100%) / 2));
+    margin: auto 0;
+    overflow: hidden;
+    position: absolute;
+    left: 270px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.homePress__sliderWrapper{
+    width: calc(100% - 80px);
+}
+
+.homePress__slider.swiper-wrapper{
+    -webkit-transition-timing-function:linear!important;    transition-timing-function:linear!important; 
+    position: relative;
+}
+
+@keyframes fullRotation {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(-360deg);
+    }
+}
+.homePress__spinImage{
+    animation-name: fullRotation;
+    animation-duration: 6s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+@media only screen and (max-width:900px){
+    .homePress__inner{
+        width: calc(100% - 40px);
+    }
+    .homePress__titleRow{
+        flex-direction: column;
+    }
+    .homePress__title{
+        font-size: 40px;
+    }
+    .homePress__cta{
+        margin-left: 0;
+    }
+    .homePress__lower{
+        padding-left: 0;
+        width:100%;
+    }
+    .homePress__spinHolder{
+        max-width: 30%;
+        padding-left: 10px;
+    }
+    .homePress__sliderContainer{
+        width: calc(70% - 20px);
+        left: auto;
+        right: 0;
+    }
+}

@@ -1,0 +1,50 @@
+.faqs {
+  h2 {
+    margin-bottom: 30px;
+  }
+}
+
+.accordion {
+  &__group {
+    padding: 15px 0;
+    border-bottom: 1px solid $grey;
+
+    &:first-child {
+      border-top: 1px solid $grey;
+    }
+
+    &.active {
+      .accordion {
+        &__heading {
+          &::after {            
+            background: url( 'icon-minus.svg' ) center no-repeat;
+          }
+        }
+      }
+    }
+  }
+
+  &__heading {
+    width: 100%;
+
+    &::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: url( 'icon-plus.svg' ) center no-repeat;
+    }
+  }
+
+  &__copy {
+    display: none; 
+    margin-top: 15px;
+
+    p {
+      margin-bottom: 15px;
+
+      &:last-child {
+        margin: 0;
+      }
+    }
+  }
+}

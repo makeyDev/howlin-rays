@@ -1,0 +1,120 @@
+<div
+  class="blogContent"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="blogContent__inner">
+    <div class="blogContent__header">
+      <div class="blogContent__title">
+        {{ section.settings.title }}
+      </div>
+      <div class="blogContent__filterWrapper">
+        <div class="blogContent__filterView">VIEW:</div>
+        <select class="blogContent__filter">
+          <option value="all">All Categories</option>
+          {% for block in section.blocks %}
+            {% if block.type == 'categoryTag' %}
+              <option value="{{ blog.url }}/tagged/{{ block.settings.categoryTag | handleize }}">
+                {{ block.settings.categoryName }}
+              </option>
+            {% endif %}
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    {% paginate blog.articles by 12 %}
+      <div class="blogContent__grid">
+        {% for _article in blog.articles %}
+          <div class="articleCard">
+            <a
+              class="articleCard__inner"
+              href="{{ _article.url }}"
+            >
+              <div class="articleCard__upper">
+                <div class="articleCard__imageWrapper">
+                  <img
+                    class="articleCard__image"
+                    src="{{ _article.image | img_url: '650x' }}"
+                  >
+                </div>
+              </div>
+              <div class="articleCard__lower">
+                <div class="articleCard__title">
+                  {{ _article.title }}
+                </div>
+                <div class="articleCard__readMore">Read More</div>
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="blogContent__paginationWrapper">
+        {{- paginate | default_pagination -}}
+      </div>
+    {% endpaginate %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Blog Article Grid",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "categoryTag",
+      "name": "Category Tag",
+      "settings": [
+        {
+          "id": "categoryTag",
+          "type": "text",
+          "label": "Category Tag"
+        },
+        {
+          "id": "categoryName",
+          "type": "text",
+          "label": "Category Name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog Article Grid"
+    }
+  ]
+}
+{% endschema %}

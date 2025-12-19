@@ -1,0 +1,99 @@
+<div
+  class="pageAnchors"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="pageAnchors__inner{% if section.settings.mobileSelecto %} pageAnchors__inner--hideMob{% endif %}">
+    <div class="pageAnchors__title">Jump to:</div>
+    <div class="pageAnchors__flex">
+      {% for block in section.blocks %}
+        {% if block.type == 'Anchor' %}
+          <a
+            class="btn btn--white pageAnchors__anchor"
+            href="#{{ block.settings.anchor }}"
+          >
+            {{ block.settings.title }}
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% if section.settings.mobileSelecto %}
+    <div class="mobAnchors__inner">
+      <select class="mobAnchors__select">
+        <option value="false" disabled selected>Jump To</option>
+        {% for block in section.blocks %}
+          {% if block.type == 'Anchor' %}
+            <option value="#{{ block.settings.anchor }}">
+              {{ block.settings.title }}
+            </option>
+          {% endif %}
+        {% endfor %}
+      </select>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Page Anchors",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "mobileSelecto",
+      "type": "checkbox",
+      "label": "Switch layout to selector on mobile"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "Anchor",
+      "name": "Anchor",
+      "settings": [
+        {
+          "id": "anchor",
+          "type": "text",
+          "label": "Anchor"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Anchors"
+    }
+  ]
+}
+{% endschema %}

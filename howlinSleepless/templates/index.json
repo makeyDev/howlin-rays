@@ -1,0 +1,10 @@
+{
+    "sections": {
+      "homeHero": {
+        "type": "homeHero"
+      }
+    },
+    "order": [
+      "homeHero"
+    ]
+  }

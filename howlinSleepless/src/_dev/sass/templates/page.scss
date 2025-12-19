@@ -1,0 +1,24 @@
+.page {
+  &--default {
+    padding: 80px 0;
+
+    .page {
+      &__heading {
+        margin-bottom: 30px;
+      }
+
+      &__content {
+        max-width: 800px;
+        margin: 0 auto;
+
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+          margin-bottom: 20px;
+        }
+      }
+    }
+  }
+}

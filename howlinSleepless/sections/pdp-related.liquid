@@ -1,0 +1,96 @@
+<section class="pdp__related arrows--solid">
+	<div class="container">
+		<h2 class="heading--four" >
+			You May Also Like
+		</h2>
+		<div class="slider__wrap equal-height">
+			{% if product.metafields.sleepless.products != blank %}
+				{% assign prod-list = product.metafields.sleepless.products | split: '|' %}
+				<div class="slider">
+					{% for prod in prod-list %}
+						{% assign product_item = all_products[prod] %}
+						<div class="slick-protect">
+							{% render 'default-product' data: product_item, img_size: '300x350', img_size_2x: '600x700' %}
+						</div>
+					{% endfor %}
+				</div>
+			{% else %}
+				<div id="observeThis"  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=8">
+					{%- if recommendations.performed and recommendations.products_count > 0 -%}
+						{%- for product in recommendations.products limit: 8 -%}
+						<div class="slick-protect">
+							{% render 'default-product' data: product, img_size: '300x350', img_size_2x: '600x700' %}
+						</div>
+						{%- endfor -%}
+					{%- endif -%}
+				</div>
+				<script>
+					const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+
+					const handleIntersection = (entries, observer) => {
+						if (!entries[0].isIntersecting) return;
+
+						observer.unobserve(productRecommendationsSection);
+
+						const url = productRecommendationsSection.dataset.url;
+
+						fetch(url)
+							.then(response => response.text())
+							.then(text => {
+								const html = document.createElement('div');
+								html.innerHTML = text;
+								const recommendations = html.querySelector('#observeThis');
+
+								if (recommendations && recommendations.innerHTML.trim().length) {
+									productRecommendationsSection.innerHTML = recommendations.innerHTML;
+
+									setTimeout( ()=> {
+										$( '#observeThis' ).slick({
+											accessibility: false,
+											infinite: true,
+											arrows: true,
+											slidesToShow: 4,
+											dots: false,
+											responsive: [
+												{
+													breakpoint: 992,
+													settings: {
+														slidesToShow: 3
+													}
+												},
+												{
+													breakpoint: 768,
+													settings: {
+														slidesToShow: 2,
+													}
+												},
+												{
+													breakpoint: 568,
+													settings: {
+														slidesToShow: 1,
+														appendArrows: '.product-slider #observeThis',
+													}
+												}
+											]
+										});
+									}, 250 );
+								}
+							})
+							.catch(e => {
+								console.error(e);
+							});
+					};
+
+					const productRecommendationsSection = document.querySelector('#observeThis');
+					const observer = new IntersectionObserver(handleIntersection, {rootMargin: '0px 0px 200px 0px'});
+
+					observer.observe(productRecommendationsSection);
+				</script>
+			{% endif %}
+
+		</div>
+	</div>
+</section>
+
+
+

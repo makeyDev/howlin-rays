@@ -1,0 +1,87 @@
+//Sleepify Starter Theme by Sleepless Media
+//This file is intended for your SASS mixins.
+
+//Breakpoint Mixins
+
+@mixin xs {
+  @media (max-width: #{$screen-xs-max}) {
+      @content;
+  }
+}
+
+@mixin sm {
+  @media (max-width: #{$screen-sm-max}) {
+      @content;
+  }
+}
+
+@mixin md {
+  @media (max-width: #{$screen-md-max}) {
+      @content;
+  }
+}
+
+@mixin lg {
+  @media (max-width: #{$screen-lg-max}) {
+      @content;
+  }
+}
+
+@mixin xl {
+  @media (max-width: #{$screen-xl-max}) {
+      @content;
+  }
+}
+
+ /*----------------------------------------------------
+ Fonts
+ -----------------------------------------------------*/
+
+@mixin letter-spacing($spacing) {
+    letter-spacing: ($spacing / 1000) * 1em;
+}
+
+
+
+ /*----------------------------------------------------
+ Ratings Mixin
+ Update variables with size, spacing, and path to SVGs
+ HTML Example: <div class="rating--2-5"></div>
+ -----------------------------------------------------*/
+@mixin rating($num-full, $has-half, $full-star, $half-star, $empty-star, $star-width, $star-height, $spacing) {
+  $class-name: if($has-half, '#{$num-full}-5', '#{$num-full}');
+
+  .rating--#{$class-name} {
+    display: inline-block;
+    height: #{$star-height}px;
+    width: #{5 * ($star-width + $spacing) - $spacing}px;
+    background-repeat: no-repeat;
+    background-size: #{$star-width}px #{$star-height}px;
+    
+    $bg-list: ();
+    @for $i from 1 through 5 {
+      $bg-list: append($bg-list, if($i <= $num-full, url($full-star), url($empty-star)), comma);
+    }
+
+    @if $has-half {
+      $bg-list: set-nth($bg-list, $num-full + 1, url($half-star));
+    }
+    
+    background-image: $bg-list;
+    background-position: 0 0, #{($star-width + $spacing)}px 0, #{2*($star-width + $spacing)}px 0, #{3*($star-width + $spacing)}px 0, #{4*($star-width + $spacing)}px 0;
+  }
+}
+
+$full-star: 'full_star.svg';
+$half-star: 'half_star2.svg';
+$empty-star: 'empty_star.svg';
+$star-width: 11; 
+$star-height: 14; 
+$spacing: 7; 
+
+@for $i from 0 through 5 {
+  @include rating($i, false, $full-star, $half-star, $empty-star, $star-width, $star-height, $spacing);
+  @if $i < 5 {
+    @include rating($i, true, $full-star, $half-star, $empty-star, $star-width, $star-height, $spacing);
+  }
+}

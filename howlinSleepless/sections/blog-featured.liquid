@@ -1,0 +1,110 @@
+{% if section.settings.featuredArticle != blank %}
+  {% assign _image = section.settings.featuredArticle.image %}
+  {% assign _title = section.settings.featuredArticle.title %}
+  {% assign _text = section.settings.featuredArticle.excerpt_or_content | truncatewords: 25 %}
+  {% assign _url = section.settings.featuredArticle.url %}
+{% else %}
+  {% assign _image = blog.articles[0].image %}
+  {% assign _title = blog.articles[0].title %}
+  {% assign _text = blog.articles[0].excerpt_or_content | truncatewords: 25 %}
+  {% assign _url = blog.articles[0].featuredArticle.url %}
+{% endif %}
+{% if section.settings.imageOverride != blank %}
+  {% assign _image = section.settings.imageOverride %}
+{% endif %}
+{% if section.settings.excerptOverride != blank %}
+  {% assign _text = section.settings.excerptOverride %}
+{% endif %}
+
+<div
+  class="blogFeat"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="blogFeat__inner">
+    <div class="blogFeat__imageSide">
+      <div class="blogFeat__imageWrapper">
+        <img
+          class="blogFeat__image"
+          src="{{ _image | img_url: '1600x' }}"
+          alt="{{ _image.alt }}"
+        >
+      </div>
+    </div>
+    <div class="blogFeat__textSide">
+      <div class="blogFeat__textWrapper">
+        <div class="blogFeat__title">
+          {{ _title }}
+        </div>
+        <div class="blogFeat__text">
+          {{ _text }}
+        </div>
+        <a
+          class="blogFeat__url btn btn--white"
+          href="{{ _url }}"
+        >
+          Read More
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Blog Featured",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "featuredArticle",
+      "type": "article",
+      "label": "Featured Article",
+      "info": "if left empty, this section will highlight the newest article"
+    },
+    {
+      "id": "imageOverride",
+      "type": "image_picker",
+      "label": "Image Override",
+      "info": "use if the article image doesnt fit correctly, image size - 1600px wide : 810px tall"
+    },
+    {
+      "id": "excerptOverride",
+      "type": "text",
+      "label": "Excerpt Override",
+      "info": "use for more control over featured excerpt"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog Featured"
+    }
+  ]
+}
+{% endschema %}

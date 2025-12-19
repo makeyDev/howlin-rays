@@ -1,0 +1,136 @@
+<div
+  class="pageFaq pageFaq--careers"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="pageFaq__whiteBox">
+    <div class="pageFaq__inner">
+      <div class="pageFaq__title text--display text--80">
+        {{ section.settings.title }}
+      </div>
+      <div class="pageFaq__text">
+        {{ section.settings.text }}
+      </div>
+      <div class="pageFaq__header text--display">
+        {{ section.settings.positionHeader }}
+      </div>
+      {% for block in section.blocks %}
+        {% if block.type == 'question' %}
+          <div class="pageFaq__accordion accordionBox">
+            <button class="accordionBox__question">
+              <div class="accordionBox__flex">
+                <div class="accordionBox__questionTitle">
+                  {{ block.settings.question }}
+                </div>
+                <img
+                  class="accordionBox__arrow"
+                  src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/Vector_12_1.png?v=1725485734"
+                  alt="arrow icon"
+                >
+              </div>
+            </button>
+            <div class="accordionBox__body" style="display:none;">
+              <div class="accordionBox__content">
+                <div class="accordionBox__textWrapper">
+                  {{ block.settings['answer--richtext'] }}
+                </div>
+                {% if block.settings['buttonLink--url'] != blank %}
+                  <a
+                    class="btn btn--red accordionBox__button"
+                    href="{{ block.settings.buttonLink--url }}"
+                  >
+                    {{ block.settings.buttonText }}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page Careers",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "label": "Text"
+    },
+    {
+      "id": "positionHeader",
+      "type": "text",
+      "label": "Available Positions Header"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Job Listing",
+      "settings": [
+        {
+          "id": "question",
+          "type": "text",
+          "label": "Position"
+        },
+        {
+          "id": "answer--richtext",
+          "type": "richtext",
+          "label": "Description"
+        },
+        {
+          "id": "buttonLink--url",
+          "type": "url",
+          "label": "Button Link"
+        },
+        {
+          "id": "buttonText",
+          "type": "text",
+          "label": "Button Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Careers"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,13 @@
+.mobile-menu {
+  padding: 40px 0;
+  background: $dgrey;
+  display: none;
+  z-index: 9999;
+  position: relative;
+
+
+  &__inner {
+    height: 100%;
+    overflow: auto;
+  }
+}

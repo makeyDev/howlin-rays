@@ -1,0 +1,114 @@
+<div
+  class="mediaScroll"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="mediaScroll__inner">
+    <div class="mediaScroll__title">
+      {{ section.settings.title }}
+    </div>
+    <div class="mediaScroll__sliderWrapper">
+      <div class="mediaScroll__slider swiper-wrapper">
+        {% for block in section.blocks %}
+          {% if block.type == 'logo' %}
+            <div class="medisSlide swiper-slide">
+              <a
+                class="mediaSlide__inner"
+                href="{{ block.settings.link }}"
+                target="_blank"
+              >
+                <img
+                  class="mediaSlide__image"
+                  src="{{ block.settings.image--image_picker | img_url: '400x' }}"
+                  alt="{{ block.settings.image--image_picker.alt }}"
+                >
+              </a>
+            </div>
+          {% endif %}
+        {% endfor %}
+        {% for block in section.blocks %}
+          {% if block.type == 'logo' %}
+            <div class="medisSlide swiper-slide">
+              <a
+                class="mediaSlide__inner"
+                href="{{ block.settings.link }}"
+                target="_blank"
+              >
+                <img
+                  class="mediaSlide__image"
+                  src="{{ block.settings.image--image_picker | img_url: '400x' }}"
+                  alt="{{ block.settings.image--image_picker.alt }}"
+                >
+              </a>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page Press Scroll",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link"
+        },
+        {
+          "id": "image--image_picker",
+          "type": "image_picker",
+          "label": "Image",
+          "info": "image size - 400px wide : 166px tall"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Press Scroll"
+    }
+  ]
+}
+{% endschema %}

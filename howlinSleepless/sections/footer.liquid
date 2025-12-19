@@ -1,0 +1,183 @@
+<footer class="footer footer--primary">
+  <div class="footer__border">
+    
+    <div
+      class="homeMerch__marqueeFrame footer__marquee"
+      marquee-scroll="right"
+    >
+      <div class="homeMerch__marqueeSled">
+        <div class="homeMerch__marqueeContent">
+          <img
+            class="homeMerch__marqueeImg"
+            src="https://howlinrays.com/cdn/shop/files/languages-content_6258x.svg?v=1719858146"
+            alt="hot"
+          >
+        </div>
+      </div>
+    </div>
+    
+    <div
+      class="footer__checkeredBorder"
+      style="background-image:url(https://howlinrays.com/cdn/shop/files/Rectangle_28_1600x.png?v=1718056760);"
+    ></div>
+  </div>
+  <div class="footer__main">
+    <div class="footer__inner">
+      <div class="footer__left">
+        <div class="footer__leftInner">
+          <div class="footer__title">
+            {{ section.settings.newsletterTitle }}
+          </div>
+          <div class="footer__newsletterContainer">
+            <div class="footer__newsletterInner">
+              {% form 'customer' %}
+                {%- if form.posted_successfully? -%}
+                  <div class="footer__signupSuccess">
+                    Thank you for signing up!
+                  </div>
+                {% else %}
+                <div class="footer__signupFormWrapper">
+                  <label for="email">Email</label>
+                  <input type="email" name="contact[email]" placeholder="Email" />
+              
+                  <button class="footer__signupFormButton type="submit" value="Sign up">
+                    <span>SUBMIT</span>
+                  </button>
+                </div>
+                {% endif %}
+                {% endform %}
+            </div>
+          </div>
+          <div class="footer__socialFlex">
+            {% for block in section.blocks %}
+              {% if block.type == 'socialLink' %}
+                <a
+                  class="footer__socialLink"
+                  href="{{ block.settings.socialLink--url }}"
+                  target="_blank"
+                >
+                  <img
+                    class="footer__socialIcon"
+                    src="{{ block.settings.icon--image_picker | img_url: '40x' }}"
+                    alt="{{ block.settings.icon--image_picker.alt }}"
+                  >
+                </a>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="footer__copyright">&copy; {{ 'now' | date: '%Y' }} Howlin' Ray's</div>
+        </div>
+      </div>
+      <div class="footer__right">
+        <div class="footer__rightInner">
+          {% assign _nav = section.settings['footerNav--link_list'] %}
+          {% for link in _nav.links %}
+            <div class="footer__navColumn">
+              <div class="footer__navTitle">
+                {{ link.title }}
+              </div>
+              {% for child in link.links %}
+                <a
+                  class="footer__navLink"
+                  href="{{ child.url }}"
+                >
+                  {{ child.title }}
+                </a>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="footerAccordion--mobile">
+        {% for link in _nav.links %}
+          <div class="mobFooter__accordion">
+            <button class="mobFooter__accordionButton">
+              <div class="mobFooter__accordionTitleRow">
+                <div class="mobFooter__accordionTitle">
+                  {{ link.title }}
+                </div>
+                <img
+                  class="mobFooter__accordionArrow"
+                  src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/Vector_12_1a8e6ccb-d42d-49d6-9f5c-a44109983d88.png?v=1719251674"
+                  alt="accordion arrow icon"
+                >
+              </div>
+            </button>
+            <div
+              class="mobFooter__accordionDrawer"
+              style="display:none;"
+            >
+              <div class="mobFooter__accordionShelf">
+                {% for _child in link.links %}
+                  <a
+                    class="mobFooter__accordionLink"
+                    href="{{ _child.url }}"
+                  >
+                    <div class="mobFooter__accordionLinkTitle">
+                      {{ _child.title }}
+                    </div>
+                  </a>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="footer__copyright--mobile">&copy; {{ 'now' | date: '%Y' }} Howlin' Ray's</div>
+    </div>
+    <div class="footer__bottom">
+      <div
+        class="footer__bottomTextBorder"
+        style="background-image:url({{ section.settings.lowerTextBorder--image_picker | img_url: '3548x' }});"
+      ></div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "id": "textBorder--image_picker",
+      "type": "image_picker",
+      "label": "Text Border",
+      "info": "image size - 1663px wide : 73px tall"
+    },
+    {
+      "id": "newsletterTitle",
+      "type": "text",
+      "label": "Newsletter Title"
+    },
+    {
+      "id": "footerNav--link_list",
+      "type": "link_list",
+      "label": "Footer Nav"
+    },
+    {
+      "id": "lowerTextBorder--image_picker",
+      "type": "image_picker",
+      "label": "Lower Text Border",
+      "info": "image size - 3548px wide : 240px tall"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "socialLink",
+      "name": "Social Link",
+      "settings": [
+        {
+          "id": "socialLink",
+          "type": "url",
+          "label": "Social Link"
+        },
+        {
+          "id": "icon--image_picker",
+          "type": "image_picker",
+          "label": "Icon"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,153 @@
+<div
+  class="homeMerch"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="homeMerch__bkgWrapper">
+    <div
+      class="homeMerch__marqueeFrame"
+      marquee-scroll="right"
+    >
+      <div class="homeMerch__marqueeSled">
+        <div class="homeMerch__marqueeContent">
+          <img
+            class="homeMerch__marqueeImg"
+            src="https://howlinrays.com/cdn/shop/files/drip-content_4278x.svg?v=1719854293"
+            alt="Get the drip"
+          >
+        </div>
+      </div>
+    </div>
+    <div
+      class="homeMerch__marqueeFrame"
+      marquee-scroll="left"
+    >
+      <div class="homeMerch__marqueeSled">
+        <div class="homeMerch__marqueeContent">
+          <img
+            class="homeMerch__marqueeImg"
+            src="https://howlinrays.com/cdn/shop/files/drip-content_4278x.svg?v=1719854293"
+            alt="Get the drip"
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="homeMerch__inner">
+    <div class="homeMerch__prodFloater">
+      <div class="homeMerch__merchBox homeMerch__marchBox--one">
+        <img
+          class="homeMerch__merchImage"
+          src="{{ section.settings.merchImageOne--image_picker | img_url: '800x' }}"
+          alt="{{ section.settings.merchImageOne--image_picker.alt }}"
+        >
+      </div>
+      <div class="homeMerch__merchBox homeMerch__marchBox--two">
+        <img
+          class="homeMerch__merchImage"
+          src="{{ section.settings.merchImageTwo--image_picker | img_url: '800x' }}"
+          alt="{{ section.settings.merchImageTwo--image_picker.alt }}"
+        >
+      </div>
+      <div class="homeMerch__merchBox homeMerch__marchBox--three">
+        <img
+          class="homeMerch__merchImage"
+          src="{{ section.settings.merchImageThree--image_picker | img_url: '800x' }}"
+          alt="{{ section.settings.merchImageThree--image_picker.alt }}"
+        >
+      </div>
+      <div class="homeMerch__merchBox homeMerch__marchBox--four">
+        <img
+          class="homeMerch__merchImage"
+          src="{{ section.settings.merchImageFour--image_picker | img_url: '800x' }}"
+          alt="{{ section.settings.merchImageFour--image_picker.alt }}"
+        >
+      </div>
+    </div>
+    {% if section.settings['buttonLink--url'] != blank %}
+      <div class="homeMerch__ctaWrapper">
+        <a
+          class="homeMerch__cta btn btn--white"
+          href="{{ section.settings.buttonLink--url }}"
+        >
+          {{ section.settings.buttonTitle }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Home Merch",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "merchImageOne--image_picker",
+      "type": "image_picker",
+      "label": "Merch Image One",
+      "info": "image size - 739px wide : 900px tall"
+    },
+    {
+      "id": "merchImageTwo--image_picker",
+      "type": "image_picker",
+      "label": "Merch Image Two",
+      "info": "image size - 554px wide : 848px tall"
+    },
+    {
+      "id": "merchImageThree--image_picker",
+      "type": "image_picker",
+      "label": "Merch Image Three",
+      "info": "image size - 800px wide : 755px tall"
+    },
+    {
+      "id": "merchImageFour--image_picker",
+      "type": "image_picker",
+      "label": "Merch Image Four",
+      "info": "image size - 502px wide : 674px tall"
+    },
+    {
+      "id": "buttonLink--url",
+      "type": "url",
+      "label": "Button Link"
+    },
+    {
+      "id": "buttonTitle",
+      "type": "text",
+      "label": "Button Title"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Merch"
+    }
+  ]
+}
+{% endschema %}

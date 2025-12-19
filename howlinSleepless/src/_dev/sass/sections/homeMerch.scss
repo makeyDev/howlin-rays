@@ -1,0 +1,107 @@
+.homeMerch{
+    background: #e92827;
+    position: relative;
+}
+.homeMerch__bkgWrapper{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    width: 100%;
+    height: 306px;
+    border-top: 1px dashed white;
+    border-bottom: 1px dashed white;
+}
+.homeMerch__inner{
+    position: relative;
+    height: 400px;
+    display: flex;
+    width: 100%;
+}
+.homeMerch__prodFloater{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+.homeMerch__marchBox--one{
+    width: calc(25% + 7px);
+    max-width: 370px;
+    position: absolute;
+    top: -27px;
+}
+.homeMerch__marchBox--two{
+    width: calc(25% - 20px);
+    max-width: 273px;
+    position: absolute;
+    top: -23px;
+    right: calc(50% + 76px);
+}
+.homeMerch__marchBox--three{
+    width: calc(25% + 110px);
+    max-width: 470px;
+    position: absolute;
+    top: -23px;
+    left: calc(50% + 80px);
+}
+.homeMerch__marchBox--four{
+    width: calc(25% - 20px);
+    max-width: 250px;
+    position: absolute;
+    top: 29px;
+    right: 0;
+}
+.homeMerch__ctaWrapper{
+    margin: auto;
+    position:relative;
+}
+.homeMerch__marqueeFrame{
+    position: absolute;
+    left: 0;
+    height: 120px;
+    overflow: hidden;
+    width: 100%;
+    &[marquee-scroll="right"]{
+        top:20px;
+    }
+    &[marquee-scroll="left"]{
+        bottom:20px;
+    }
+}
+.homeMerch__marqueeImg{
+    height: 120px;
+    width: 2139px;
+    max-width:none;
+}
+
+.homeMerch__marqueeSled{
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 120px;
+    width: 6417px;
+    display: flex;
+}
+.homeMerch__marqueeSled--animating{
+    transition: all 10s;
+    transition-timing-function: linear;
+}
+
+@media only screen and (max-width:1000px){
+    .homeMerch__inner{
+        height: 450px;
+    }
+    .homeMerch__marchBox--one, .homeMerch__marchBox--four{
+        display: none;
+    }
+    .homeMerch__marchBox--two{
+        right: calc(50% + -40px);
+        top: -50px;
+        width:200px;
+    }
+    .homeMerch__marchBox--three{
+        left: calc(50% - 90px);
+        top: auto;
+        bottom: -50px;
+        width: 310px;
+    }
+}

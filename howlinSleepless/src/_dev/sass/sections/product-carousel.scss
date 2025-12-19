@@ -1,0 +1,167 @@
+.product-carousel {
+  &--standard {
+    .carousel {
+      &__header {
+        margin-bottom: 30px;
+
+        h2 {
+          font-size: 36px;
+        }
+      }
+
+      &__slider {
+        .slick-list {
+          margin: 0 -10px;
+        }
+
+        .product {
+          padding: 0 10px;
+        }
+      }
+    }
+
+    .slick-arrow {
+      height: 27px;
+      width: 16px;
+  
+      &::before {
+        content: '';
+        opacity: 1;
+        display: block;
+        height: 100%;
+        width: 100%;
+      }
+  
+      &.slick-next {
+        right: -40px;
+
+        &::before {
+          background: url( 'icon-chevron-right.svg' ) center/contain no-repeat;
+        }
+      }
+  
+      &.slick-prev {   
+        left: -40px;
+
+        &::before {
+          background: url( 'icon-chevron-left.svg' ) center/contain no-repeat;
+        }
+      }
+    }
+
+    &.arrows--top {
+      .slick-arrow {
+        position: static;
+        transform: none;
+      }
+
+      .slick-next {
+       margin-left: 30px;
+      }
+    }
+  }
+
+  &--fixed {
+    .carousel {
+      &__header {
+        width: 280px;
+
+        @include lg {
+          width: 100%;
+          margin-bottom: 30px;
+        }
+
+        .inner {
+          padding-top: 30px;
+
+          .eyebrow {
+            margin-bottom: 10px;
+          }
+
+          h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            line-height: 36px;
+          }
+        }
+      }
+
+      &__slider {
+        width: calc( 100% - 300px );
+        overflow: hidden;
+
+        @include lg {
+          width: 100%;
+        }
+
+        .slick-list {
+          margin: 0 -10px;
+        }
+
+        .slick-arrow {
+          height: 40px;
+          width: 40px;
+          background: rgba( $white, .8 );
+          z-index: 99;
+
+          &::before {
+            content: '';
+            display: block;
+            margin: 0 auto;
+            height: 12px;
+            width: 8px;
+            opacity: 1;
+          }
+
+          &.slick-disabled {
+            display: none !important;
+          }
+
+          &.slick-prev {
+            left: 0;
+
+            &::before {
+              background: url( 'icon-triangle-left.svg' ) center/contain no-repeat;
+            }
+          }
+
+          &.slick-next {
+            right: 0;
+
+            &::before {
+              background: url( 'icon-triangle-right.svg' ) center/contain no-repeat;
+            }
+          }
+        }
+
+        .product {
+          padding: 0 10px;
+        }
+      }
+    }
+  }
+
+  &--overflow {
+    .carousel {
+      &__header {
+        width: 350px;
+
+        @include lg {
+          width: 100%;
+        }
+      }
+
+      &__slider {
+        width: calc( 100% - 400px );
+
+        @include lg {
+          width: 100%;
+        }
+      }
+    }
+
+    .slick-slide {
+      width: 263px;
+    }
+  }
+}

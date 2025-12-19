@@ -1,0 +1,123 @@
+<div
+  class="pageArticles"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="pageArticles__inner">
+    <div class="pageArticles__title">
+      {{ section.settings.title }}
+    </div>
+    <div class="pageArticles__text">
+      {{ section.settings['text--richtext'] }}
+    </div>
+    {% if section.settings['buttonLink--url'] != blank %}
+      <a
+        class="pageArticles__button btn btn--white"
+        href="{{ section.settings.buttonLink--url }}"
+      >
+        {{ section.settings.buttonText }}
+      </a>
+    {% endif %}
+    <div class="pageArticles__flex">
+      {% for block in section.blocks %}
+        {% if block.type == 'article' %}
+          {% assign _article = block.settings['article--article'] %}
+          <div class="pageArticle">
+            <a
+              class="pageArticle__inner"
+              href="{{ _article.url }}"
+            >
+              <div class="pageArticle__imageWrapper">
+                <img
+                  class="pageArticle__image"
+                  src="{{ _article.image | img_url: '644x' }}"
+                  alt="{{ _article.image.alt }}"
+                >
+              </div>
+              <div class="pageArticle__textWrapper">
+                <div class="pageArticle__text">
+                  {{ _article.title }}
+                </div>
+                <div class="pageArticle__readMore">Read More</div>
+              </div>
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page Articles",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "text--richtext",
+      "type": "richtext",
+      "label": "Text"
+    },
+    {
+      "id": "buttonLink--url",
+      "type": "url",
+      "label": "Button Link"
+    },
+    {
+      "id": "buttonText",
+      "type": "text",
+      "label": "Button Text"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Article",
+      "settings": [
+        {
+          "id": "article--article",
+          "type": "article",
+          "label": "Article"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Articles"
+    }
+  ]
+}
+{% endschema %}

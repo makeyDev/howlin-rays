@@ -1,0 +1,60 @@
+<div
+  class="pageBigImage"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="pageBigImage__imageWrapper">
+    <img
+      class="pageBigImage__image"
+      src="{{ section.settings.image--image_picker | img_url: '1600x' }}"
+      alt="{{ section.settings.image--image_picker.alt }}"
+    >
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page Big Image",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "image--image_picker",
+      "type": "image_picker",
+      "label": "Image",
+      "info": "image size - 1600px wide : 600px tall"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor Id"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Big Image"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,41 @@
+<a
+  class="yesChef"
+  href="{{ section.settings.link }}"
+  target="_blank"
+>
+  <img
+    class="yesChef__textImage"
+    src="{{ section.settings.hoverImage--image_picker | img_url: '400x' }}"
+    alt="{{ section.settings.hoverImage--image_picker.alt }}"
+  >
+  <img
+    class="yesChef__image"
+    src="{{ section.settings.mainImage--image_picker | img_url: '200x' }}"
+    alt="{{ section.settings.mainImage--image_picker.alt }}"
+  >
+</a>
+
+{% schema %}
+{
+  "name": "Yes Chef!",
+  "settings": [
+    {
+      "id": "link",
+      "type": "url",
+      "label": "Link"
+    },
+    {
+      "id": "hoverImage--image_picker",
+      "type": "image_picker",
+      "label": "Hover Image",
+      "info": "image size - 233px wide : 217px tall"
+    },
+    {
+      "id": "mainImage--image_picker",
+      "type": "image_picker",
+      "label": "Main Imag",
+      "info": "image size - 200px wide : 195px tall"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ shop.locale }}">
+  <head>
+    {% include 'head' %}
+
+    {{ content_for_header }}
+
+    {% include 'boost-pfs-style' %}
+  </head>
+  <body class="template__{{ template.name }}{% if template.suffix != blank %} template__{{ template.name }}--{{ template.suffix }}{% endif %}">
+    {% render 'skip-to-link' %}
+
+    {% if template.suffix != 'resources' %}
+      <div class="headerStickyContainer">
+        {% section 'alert-bar' %}
+
+        {% section 'header' %}
+      </div>
+      <div class="yesChefStickyContainer">
+        {% section 'yesChef' %}
+      </div>
+    {% endif %}
+
+    <main id="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    {% section 'mini-cart' %}
+
+    {% include 'boost-pfs' %}
+  </body>
+</html>

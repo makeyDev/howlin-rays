@@ -1,0 +1,59 @@
+$screen-xs-max: 480px;
+$screen-sm-max: 576px;
+$screen-md-max: 768px;
+$screen-lg-max: 992px;
+$screen-xl-max: 1280px;
+
+// Colors
+$black: #000;
+$white: #fff;
+$grey: #D8D8D8;
+$dgrey: #BABABA;
+
+// Fonts
+$font-primary: 'Roboto', sans-serif;
+
+// Breakpoint Mixins
+
+@mixin xs {
+  @media (max-width: #{$screen-xs-max}) {
+    @content;
+  }
+}
+
+@mixin sm {
+  @media (max-width: #{$screen-sm-max}) {
+    @content;
+  }
+}
+
+ @mixin md {
+  @media (max-width: #{$screen-md-max}) {
+    @content;
+  }
+}
+
+ @mixin lg {
+  @media (max-width: #{$screen-lg-max}) {
+    @content;
+  }
+}
+
+ @mixin xl {
+  @media (max-width: #{$screen-xl-max}) {
+    @content;
+  }
+}
+
+
+ // Mobile Menu Trigger Button
+ $hamburger-padding-x           : 0 !default;
+ $hamburger-padding-y           : 0 !default;
+ $hamburger-layer-width         : 20px !default;
+ $hamburger-layer-height        : 2px !default;
+ $hamburger-layer-spacing       : 4px !default;
+ $hamburger-layer-color         : $black !default;
+ $hamburger-layer-border-radius : 0 !default;
+ $hamburger-hover-opacity       : 1 !default;
+ $hamburger-active-layer-color  : $black !default;
+ $hamburger-active-hover-opacity: 1 !default;

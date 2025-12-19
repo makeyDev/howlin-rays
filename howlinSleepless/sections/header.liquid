@@ -1,0 +1,390 @@
+<header class="header header--init">
+  <div class="deskHeader">
+    <div class="deskHeader__background"></div>
+    <div class="deskHeader__inner">
+      <div class="deskHeader__left">
+        <a
+          class="deskHeader__logoWrapper"
+          href="/"
+        >
+          <img
+            class="deskHeader__logo deskHeader__logo--filled"
+            src="{{ section.settings.logo--image_picker | image_url: width: 335 }}"
+            alt="{{ section.settings.logo--image_picker.alt }}"
+            width="167"
+            height="65"
+            style="display:none;"
+          >
+          <img
+            class="deskHeader__logo deskHeader__logo--outline"
+            src="{{ section.settings.altLogo--image_picker | image_url: width: 335 }}"
+            alt="{{ section.settings.altLogo--image_picker.alt }}"
+            width="167"
+            height="65"
+            style="opacity:0;"
+          >
+        </a>
+      </div>
+      <div class="deskHeader__right">
+        <div class="deskHeader__navWrapper deskNav">
+          {% assign _nav = section.settings['mainNav--link_list'] %}
+          {% for link in _nav.links %}
+            {% if link.levels == 0 %}
+              <a
+                class="deskNav__link deskNav__link--root"
+                href="{{ link.url }}"
+              >
+                <div class="deskBav__linkTitle">
+                  {{ link.title }}
+                </div>
+              </a>
+            {% else %}
+              <div
+                class="deskNav__linkContainer"
+                accordion-parent
+              >
+                <button
+                  class="deskNav__link deskNav__link--parent"
+                  accordion-button
+                >
+                  <div class="deskBav__linkTitle">
+                    {{ link.title }}
+                  </div>
+                </button>
+                <div
+                  class="deskNav__accordion"
+                  style="display:none;"
+                  accordion-child
+                >
+                  <div class="deskNav__accordionDrawer">
+                    <div class="deskNav__accordionInner">
+                      {% for child in link.links %}
+                        <a
+                          class="deskNav__accordionLink deskNav__accordionLink--main"
+                          href="{{ child.url }}"
+                        >
+                          <div class="deskNav__accordionLinkTitle">
+                            {{ child.title }}
+                          </div>
+                        </a>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="deskHeader__orderWrapper">
+          <div
+            class="deskHeader__orderLinkContainer"
+            accordion-parent
+          >
+            <button
+              class="deskHeader__orderLink"
+              accordion-button
+            >
+              <img
+                class="deskHeader__orderImage"
+                src="{{ section.settings.orderImage--image_picker | image_url: width: 224 }}"
+                alt="{{ section.settings.orderImage--image_picker.alt }}"
+                width="112"
+                height="60"
+              >
+              <img
+                class="deskHeader__orderArrow"
+                src="{{ section.settings.orderArrow--image_picker | image_url: width: 22 }}"
+                alt="{{ section.settings.orderArrow--image_picker.alt }}"
+                width="11"
+                height="5"
+                accordion-arrow
+              >
+            </button>
+            <div
+              class="deskHeader__orderAccordion"
+              style="display:none;"
+              accordion-child
+            >
+              <div class="deskHeader__orderAccordionDrawer">
+                <div class="deskHeader__orderAccordionInner">
+                  <div class="deskHeader__orderAccordionLabel">
+                    {{ section.settings.postmatesTitle }}
+                  </div>
+                  {% assign orderNav = section.settings['postmatesNav--link_list'] %}
+                  {% for link in orderNav.links %}
+                    <a
+                      class="deskNav__accordionLink deskNav__accordionLink--order"
+                      href="{{ link.url }}"
+                      target="_blank"
+                    >
+                      <div class="deskNav__accordionLinkTitle">
+                        {{ link.title }}
+                      </div>
+                    </a>
+                  {% endfor %}
+                  <a
+                    class="deskHeader__orderAccordionLabel deskHeader__orderAccordionLabel--link"
+                    href="{{ section.settings.orderInPersonLink--url }}"
+                    {% if section.settings.inPersonNewTab %}
+                      target="_blank"
+                    {% endif %}
+                  >
+                    {{ section.settings.orderInPersonText }}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="deskHeader__cartWrapper">
+          <button
+            class="deskHeader__cartButton"
+            toggle-minicart
+          >
+            <img
+              class="deskHeader__cartIcon"
+              src="{{ section.settings.cartIcon--image_picker | img_url: '48x' }}"
+              alt="{{ section.settings.cartIcon--image_picker.alt }}"
+            >
+            <div
+              class="deskHeader__cartNumber"
+              data-cart-number
+              style="display:none;"
+            >
+              0
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mobHeader">
+    <div class="mobHeader__background"></div>
+    <div class="mobHeader__inner">
+      <div class="mobHeader__left">
+        <a
+          class="mobHeader__logoLink"
+          href="/"
+        >
+          <img
+            class="mobHeader__logo mobHeader__logo--filled"
+            src="{{ section.settings.logo--image_picker | image_url: width: 335 }}"
+            alt="{{ section.settings.logo--image_picker.alt }}"
+            style="display:none;"
+          >
+          <img
+            class="mobHeader__logo mobHeader__logo--outline"
+            src="{{ section.settings.altLogo--image_picker | image_url: width: 335 }}"
+            alt="{{ section.settings.altLogo--image_picker.alt }}"
+            style="opacity:0;"
+          >
+        </a>
+      </div>
+      <div class="mobHeader__right">
+        <div class="mobHeader__burgerWrapper">
+          <button
+            class="mobHeader__burgerButton"
+            aria-label="open nav menu"
+          >
+            <img
+              class="mobHeader__burger"
+              src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/burger.png?v=1719249641"
+              alt="burger menu icon"
+            >
+          </button>
+        </div>
+        <div class="mobHeader__cartWrapper">
+          <button
+            class="mobHeader__cartButton"
+            toggle-minicart
+          >
+            <img
+              class="mobHeader__cartIcon"
+              src="{{ section.settings.cartIcon--image_picker | img_url: '48x' }}"
+              alt="{{ section.settings.cartIcon--image_picker.alt }}"
+            >
+            <div
+              class="mobHeader__cartNumber"
+              data-cart-number
+              style="display:none;"
+            >
+              0
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="mobNav"
+    style="display:none;"
+  >
+    <div class="mobNav__inner">
+      <div class="mobNav__navColumn">
+        <div class="mobNav__accordion">
+          <button class="mobNav__accordionButton">
+            <div class="mobNav__accordionTitleRow">
+              <div class="mobNav__accordionTitle">Order</div>
+              <img
+                class="mobNav__accordionArrow"
+                src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/Vector_12_1a8e6ccb-d42d-49d6-9f5c-a44109983d88.png?v=1719251674"
+                alt="accordion arrow icon"
+              >
+            </div>
+          </button>
+          <div
+            class="mobNav__accordionDrawer"
+            style="display:none;"
+          >
+            <div class="mobNav__accordionShelf">
+              <div class="mobHeader__orderAccordionLabel">
+                {{ section.settings.postmatesTitle }}
+              </div>
+              {% assign orderNav = section.settings['postmatesNav--link_list'] %}
+              {% for link in orderNav.links %}
+                <a
+                  class="mobNav__accordionLink mobNav__accordionLink--order"
+                  href="{{ link.url }}"
+                  target="_blank"
+                >
+                  <div class="mobNav__accordionLinkTitle">
+                    {{ link.title }}
+                  </div>
+                </a>
+              {% endfor %}
+              <a
+                class="mobHeader__orderAccordionLabel mobHeader__orderAccordionLabel--link"
+                href="{{ section.settings.orderInPersonLink--url }}"
+                {% if section.settings.inPersonNewTab %}
+                  target="_blank"
+                {% endif %}
+              >
+                {{ section.settings.orderInPersonText }}
+              </a>
+            </div>
+          </div>
+        </div>
+        {% assign mobileNav = section.settings['mobileNav--link_list'] %}
+        {% for link in mobileNav.links %}
+          <div class="mobNav__accordion">
+            <button class="mobNav__accordionButton">
+              <div class="mobNav__accordionTitleRow">
+                <div class="mobNav__accordionTitle">
+                  {{ link.title }}
+                </div>
+                <img
+                  class="mobNav__accordionArrow"
+                  src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/Vector_12_1a8e6ccb-d42d-49d6-9f5c-a44109983d88.png?v=1719251674"
+                  alt="accordion arrow icon"
+                >
+              </div>
+            </button>
+            <div
+              class="mobNav__accordionDrawer"
+              style="display:none;"
+            >
+              <div class="mobNav__accordionShelf">
+                {% for _child in link.links %}
+                  <a
+                    class="mobNav__accordionLink"
+                    href="{{ _child.url }}"
+                  >
+                    <div class="mobNav__accordionLinkTitle">
+                      {{ _child.title }}
+                    </div>
+                  </a>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="mobNav__decorationWrapper">
+        <img
+          class="mobNav__decoration"
+          src="{{ section.settings.mobileNav--image_picker | img_url: '774x' }}"
+          alt="{{ section.settings.mobileNav--image_picker.alt }}"
+        >
+      </div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "id": "logo--image_picker",
+      "type": "image_picker",
+      "label": "Logo",
+      "info": "image size - 320px wide : 130px tall"
+    },
+    {
+      "id": "altLogo--image_picker",
+      "type": "image_picker",
+      "label": "Alt Logo (for animation)",
+      "info": "image size - 320px wide : 130px tall"
+    },
+    {
+      "id": "mainNav--link_list",
+      "type": "link_list",
+      "label": "Main Nav"
+    },
+    {
+      "id": "orderImage--image_picker",
+      "type": "image_picker",
+      "label": "Order Icon",
+      "info": "image size - 224px wide : 120px tall"
+    },
+    {
+      "id": "orderArrow--image_picker",
+      "type": "image_picker",
+      "label": "Order Arrow",
+      "info": "image size - 22px wide : 13px tall"
+    },
+    {
+      "id": "postmatesTitle",
+      "type": "text",
+      "label": "Postmates Title"
+    },
+    {
+      "id": "postmatesNav--link_list",
+      "type": "link_list",
+      "label": "Postmates Nav"
+    },
+    {
+      "id": "orderInPersonLink--url",
+      "type": "url",
+      "label": "Order In Person Link"
+    },
+    {
+      "id": "inPersonNewTab",
+      "type": "checkbox",
+      "label": "Order In Person New Tab?"
+    },
+    {
+      "id": "orderInPersonText",
+      "type": "text",
+      "label": "Order In Person Text"
+    },
+    {
+      "id": "cartIcon--image_picker",
+      "type": "image_picker",
+      "label": "Cart Icon",
+      "info": "image size - 48px wide : 38px tall"
+    },
+    {
+      "id": "mobileNav--link_list",
+      "type": "link_list",
+      "label": "Mobile Nav"
+    },
+    {
+      "id": "mobileNav--image_picker",
+      "type": "image_picker",
+      "label": "Mobile Nav Decoration",
+      "info": "image size - 1440x wide : 1220px tall"
+    }
+  ]
+}
+{% endschema %}

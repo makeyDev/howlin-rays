@@ -1,0 +1,137 @@
+<div
+  class="crew"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="crew__inner">
+    <div class="crew__title text--display">
+      {{ section.settings.title }}
+    </div>
+    <div class="crew__text">
+      {{ section.settings['text--richtext'] }}
+    </div>
+    <div class="crew__flex">
+      {% for block in section.blocks %}
+        {% if block.type == 'crewMember' %}
+          <div class="crewMember">
+            <div class="crewMember__inner">
+              <div class="crewMemebr__upper">
+                <div class="crewMember__imageWrapper">
+                  <img
+                    class="crewMember__image"
+                    src="{{ block.settings.image--image_picker | img_url: '570x' }}"
+                    alt="{{ block.settings.image--image_picker.alt }}"
+                  >
+                  <img
+                    class="crewMember__image crewMember__image--hover"
+                    src="{{ block.settings.hoverImage--image_picker | img_url: '570x' }}"
+                    alt="{{ block.settings.hoverImage--image_picker.alt }}"
+                  >
+                </div>
+              </div>
+              <div class="crewMember__lower">
+                <div class="crewMember__textWrapper">
+                  <div class="crewMember__name">
+                    {{ block.settings.title }}
+                  </div>
+                  <div class="crewMemeber__position">
+                    {{ block.settings.position }}
+                  </div>
+                  <div class="crewMemebr__fact">
+                    {{ block.settings.funFact }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page Crew",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "text--richtext",
+      "type": "richtext",
+      "label": "Text"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "crewMember",
+      "name": "Crew Member",
+      "settings": [
+        {
+          "id": "image--image_picker",
+          "type": "image_picker",
+          "label": "Image",
+          "info": "image size - 570px wide : 570px tall"
+        },
+        {
+          "id": "hoverImage--image_picker",
+          "type": "image_picker",
+          "label": "Hover Image",
+          "info": "image size - 570px wide : 570px tall"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Name"
+        },
+        {
+          "id": "position",
+          "type": "text",
+          "label": "Position"
+        },
+        {
+          "id": "funFact",
+          "type": "text",
+          "label": "Fun Fact"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Crew"
+    }
+  ]
+}
+{% endschema %}

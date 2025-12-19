@@ -1,0 +1,202 @@
+<div
+  class="contact"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="contact__whiteBox">
+    <div class="contact__inner">
+      <div class="contact__left">
+        {% if section.settings['bannerImage--image_picker'] %}
+          <div class="contact__bannnerWrapper">
+            <img
+              class="contact__bannerImage"
+              src="{{ section.settings.bannerImage--image_picker | img_url: '1660x' }}"
+              alt="{{ section.settings.bannerImage--image_picker.alt }}"
+            >
+          </div>
+        {% endif %}
+        <div class="contact__title text--display">
+          {{ section.settings.title }}
+        </div>
+        <div class="contact__text">
+          {{ section.settings['text--richtext'] }}
+        </div>
+        <a
+          class="contact__button btn btn--red"
+          href="{{ section.settings.buttonLink--url }}"
+          {% if section.settings.newTab == true %}
+            target="_blank"
+          {% endif %}
+        >
+          {{ section.settings.buttonText }}
+        </a>
+      </div>
+      <div class="contact__right">
+        <div class="contact__connectTitle">
+          {{ section.settings.sidebarTitle }}
+        </div>
+        <div class="contact__contactInfo">
+          {{ section.settings['contactInfo--richtext'] }}
+        </div>
+        <div class="contact__email">
+          {{ section.settings.email }}
+        </div>
+        <a
+          class="contact__socialRow"
+          href="{{ section.settings.instagram--url }}"
+          target="_blank"
+        >
+          <img
+            class="contact__socialIcon"
+            src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/instagram_76053d28-8bc0-4650-9000-3defdc799fca.png?v=1726090602"
+            alt="instagram icon"
+          >
+          <span class="contact__socialLabel"> Instagram </span>
+        </a>
+        <a
+          class="contact__socialRow"
+          href="{{ section.settings.facebook--url }}"
+          target="_blank"
+        >
+          <img
+            class="contact__socialIcon"
+            src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/facebook_d9b75376-8924-4e64-ab83-e25bae8625a7.png?v=1726090609"
+            alt="facebook icon"
+          >
+          <span class="contact__socialLabel"> Facebook </span>
+        </a>
+        <a
+          class="contact__socialRow"
+          href="{{ section.settings.twitter--url }}"
+          target="_blank"
+        >
+          <img
+            class="contact__socialIcon"
+            src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/twitter_9ac0e39d-07bd-40a6-9448-f9a4f2a49813.png?v=1726090616"
+            alt="twitter icon"
+          >
+          <span class="contact__socialLabel"> Twitter </span>
+        </a>
+        <a
+          class="contact__socialRow"
+          href="{{ section.settings.yelp--url }}"
+          target="_blank"
+        >
+          <img
+            class="contact__socialIcon"
+            src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/yelp_4a23aafb-d992-4220-ad87-04a086abf8b2.png?v=1726090624"
+            alt="yelp icon"
+          >
+          <span class="contact__socialLabel"> Yelp </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page Contact",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "bannerImage--image_picker",
+      "type": "image_picker",
+      "label": "Banner Image",
+      "info": "image size - 1660px wide : 189px tall"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "text--richtext",
+      "type": "richtext",
+      "label": "Text"
+    },
+    {
+      "id": "buttonLink--url",
+      "type": "url",
+      "label": "Button Link"
+    },
+    {
+      "id": "newTab",
+      "type": "checkbox",
+      "label": "New Tab"
+    },
+    {
+      "id": "buttonText",
+      "type": "text",
+      "label": "Button Text"
+    },
+    {
+      "id": "sidebarTitle",
+      "type": "text",
+      "label": "Sidebar Title"
+    },
+    {
+      "id": "contactInfo--richtext",
+      "type": "richtext",
+      "label": "Contact Info"
+    },
+    {
+      "id": "email",
+      "type": "text",
+      "label": "Email"
+    },
+    {
+      "id": "instagram--url",
+      "type": "url",
+      "label": "Instagram"
+    },
+    {
+      "id": "facebook--url",
+      "type": "url",
+      "label": "Facebook"
+    },
+    {
+      "id": "twitter--url",
+      "type": "url",
+      "label": "Twitter"
+    },
+    {
+      "id": "yelp--url",
+      "type": "url",
+      "label": "Yelp"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Contact"
+    }
+  ]
+}
+{% endschema %}

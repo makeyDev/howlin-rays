@@ -1,0 +1,257 @@
+.footer__border{
+    padding-top: 70px;
+}
+.footer__textBorder{
+    height: 78px;
+    width: 100%;
+    background-size: cover;
+    background-position:center;
+}
+.footer__checkeredBorder{
+    margin-top: 5px;
+    height: 15px;
+    background-size: contain;
+    width: 100%;
+    background-color: white;
+}
+.footer__inner{
+    width: calc(100% - 60px);
+    margin: auto;
+    max-width: 1319px;
+    display: flex;
+    justify-content: space-between;
+}
+.footer__left{
+    width: 456px;
+    padding-top: 55px;
+}
+.footer__title{
+    font-family: "Display";
+    font-size: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.footer__newsletterContainer{
+    margin-top: 15px;
+    width: 100%;
+    border: 2px solid black;
+    height: 47px;
+    background: white;
+    box-shadow: 2px 2px 0px black;
+}
+.footer__socialFlex{
+    display: flex;
+    justify-content: space-between;
+    width: 138px;
+    margin-top: 30px;
+}
+.footer__socialIcon{
+    width: 20px;
+    height: 20px;
+}
+.footer__copyright, .footer__copyright--mobile{
+    font-weight: 600;
+    margin-top: 19px;
+}
+.footer__rightInner{
+    display: flex;
+    padding-top: 60px;
+}
+.footer__navColumn{
+    width: 180px;
+    margin-left: 40px;
+    display: flex;
+    flex-direction: column;
+}
+.footer__navTitle{
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 2.8px;
+    font-size: 14px;
+    border-bottom: 2px solid #e92827;
+    padding-bottom: 19px;
+    margin-bottom: 19px;
+}
+.footer__navLink{
+    color: black;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 9px;
+    &:hover{
+        color:#e92827;
+    }
+}
+.footer__main{
+    padding-bottom: 160px;
+    position: relative;
+    background: white;
+}
+.footer__bottom{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 112px;
+}
+.footer__bottomTextBorder{
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+.footerAccordion--mobile, .footer__copyright--mobile{
+    display:none;
+}
+
+.footer .footer__marquee{
+    position: relative;
+    margin-bottom: 20px;
+    top:0;
+    height:80px;
+    .homeMerch__marqueeSled{
+        width:calc(1630px * 3);
+        height:80px;
+    }
+    .homeMerch__marqueeContent{
+        width: calc(100% / 3);
+    }
+    .homeMerch__marqueeImg{
+        width:100%;
+        height:80px;
+    }
+}
+
+@media only screen and (max-width:900px){
+    .footer__checkeredBorder{
+        background-size: cover;
+    }
+    .footer__inner{
+        flex-direction: column;
+    }
+    .footer__right{
+        display:none;
+    }
+    .footer__copyright{
+        display:none;
+    }
+    .footerAccordion--mobile, .footer__copyright--mobile{
+        display:block;
+    }
+    .footer__left{
+        width: 100%;
+    }
+}
+
+.mobFooter__accordion{
+    border-bottom: 2px solid #e92827;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+.mobFooter__accordionButton{
+    width: 100%;
+}
+.mobFooter__accordionTitleRow{
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 10px;
+}
+.mobFooter__accordionTitle{
+    font-family: Montserrat, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+}
+.mobFooter__accordionArrow{
+    width: 14px;
+    margin: auto 0;
+}
+
+.mobFooter__accordion--open{
+    .mobFooter__accordionArrow{
+        transform: rotate(180deg);
+    }
+}
+.mobFooter__accordionShelf{
+    padding-top: 12px;
+}
+.mobFooter__accordionLink{
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 16px;
+    text-decoration: none;
+    color: black;
+    display: block;
+    &:last-of-type{
+        margin-bottom:0;
+    }
+}
+.mobFooter__orderAccordionLabel--link{
+    margin-top:30px;
+    text-decoration: none;
+    color: black;
+    display: block;
+    margin-bottom:0;
+}
+.footerAccordion--mobile{
+    margin-top: 30px;
+}
+.footer__newsletterInner{
+    position: relative;
+    height: 100%;
+    form{
+        height: 100%;
+    }
+}
+.footer__signupFormWrapper{
+    height: 100%;
+    display: flex;
+    label{
+        opacity: 0;
+        width: 0;
+        height: 0;
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+    input{
+        padding: 0;
+        margin: 0;
+        height: 100%;
+        border: 0;
+        width: calc(100% - 120px);
+        padding-left: 15px;
+        font-size: 16px;
+        background: 0;
+        &::placeholder{
+            color:black;
+        }
+    }
+    .footer__signupFormButton{
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        width: 120px;
+        background: #e92827;
+        border-left: 2px solid black;
+        span{
+            margin: auto;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 2.8px;
+            display: block;
+            font-weight: 700;
+            color: white;
+        }
+    }
+    .footer__bottom{
+        height:70px;
+    }
+}
+.footer__signupSuccess{
+    text-align: center;
+    line-height: 40px;
+    font-size: 20px;
+}

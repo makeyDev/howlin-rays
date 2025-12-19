@@ -1,0 +1,238 @@
+<div
+  class="pageLocation"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="pageLocation__whiteBox">
+    <div class="pageLocation__inner">
+      <div class="pageLocation__titleRow">
+        {{ section.settings.title }}
+      </div>
+      <div class="pageLocation__flex{% if section.settings.mirror %} pageLocation__flex--mirror{% endif %}">
+        <div class="pageLocation__infoSide">
+          <div class="pageLocation__infoInner">
+            <div class="pageLocation__text">
+              {{ section.settings.description }}
+            </div>
+            <div class="pageLocation__section pageLocation__section--service">
+              <div class="pageLocation__sectionTitle">
+                {{ section.settings.fullServiceTitle }}
+              </div>
+              <div class="pageLocation__sectionText">
+                {{ section.settings['fullServiceText--richtext'] }}
+              </div>
+            </div>
+            <div class="pageLocation__section pageLocation__section--order">
+              <div class="pageLocation__sectionTitle">
+                {{ section.settings.orderTitle }}
+              </div>
+              <a
+                class="pageLocation__sectionLink"
+                href="{{ section.settings.postmatesLink--url }}"
+                target="_blank"
+              >
+                <img
+                  class="pageLocation__sectionLinkIcon"
+                  src="{{ section.settings.postmatesIcon--image_picker | img_url: '40x' }}"
+                  alt="{{ section.settings.postmatesIcon--image_picker.alt }}"
+                >
+                <span class="pageLocation__sectionLinkText">
+                  {{ section.settings.postmatesText }}
+                </span>
+              </a>
+              <a
+                class="pageLocation__sectionLink"
+                href="{{ section.settings.menuLink--url }}"
+              >
+                <img
+                  class="pageLocation__sectionLinkIcon"
+                  src="{{ section.settings.menuIcon--image_picker | img_url: '40x' }}"
+                  alt="{{ section.settings.menuIcon--image_picker.alt }}"
+                >
+                <span class="pageLocation__sectionLinkText">
+                  {{ section.settings.menuText }}
+                </span>
+              </a>
+            </div>
+            <div class="pageLocation__section pageLocation__section--listen">
+              <div class="pageLocation__sectionTitle">
+                {{ section.settings.listenTitle }}
+              </div>
+              <a
+                class="pageLocation__sectionLink"
+                href="{{ section.settings.linstenLink--url }}"
+                target="_blank"
+              >
+                <img
+                  class="pageLocation__sectionLinkIcon"
+                  src="{{ section.settings.listenIcon--image_picker | img_url: '40x' }}"
+                  alt="{{ section.settings.listenIcon--image_picker.alt }}"
+                >
+                <span class="pageLocation__sectionLinkText">
+                  {{ section.settings.listenText }}
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="pageLocation__imageSide">
+          <div class="pageLocation__sliderWrapper">
+            <div class="pageLocation__slider swiper-wrapper">
+              {% for block in section.blocks %}
+                {% if block.type == 'SliderImage' %}
+                  <div class="pageLocationSlide swiper-slide">
+                    <div class="pageLocationSlide__imageWrapper">
+                      <img
+                        class="pageLocationSlide__image"
+                        src="{{ block.settings.image--image_picker | img_url: '1600x' }}"
+                        alt="{{ block.settings.image--image_picker.alt }}"
+                      >
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page Location",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "mirror",
+      "type": "checkbox",
+      "label": "Mirror"
+    },
+    {
+      "id": "description",
+      "type": "text",
+      "label": "Description"
+    },
+    {
+      "id": "fullServiceTitle",
+      "type": "text",
+      "label": "Full Service Title"
+    },
+    {
+      "id": "fullServiceText--richtext",
+      "type": "richtext",
+      "label": "Full Service Text"
+    },
+    {
+      "id": "orderTitle",
+      "type": "text",
+      "label": "Order Title"
+    },
+    {
+      "id": "postmatesLink--url",
+      "type": "url",
+      "label": "Postmates Link"
+    },
+    {
+      "id": "postmatesIcon--image_picker",
+      "type": "image_picker",
+      "label": "Postmates Icon",
+      "info": "image size - 40px wide : 40px tall"
+    },
+    {
+      "id": "postmatesText",
+      "type": "text",
+      "label": "Postmates Text"
+    },
+    {
+      "id": "menuLink--url",
+      "type": "url",
+      "label": "Menu Link"
+    },
+    {
+      "id": "menuIcon--image_picker",
+      "type": "image_picker",
+      "label": "Menu Icon",
+      "info": "image size - 40px wide : 40px tall"
+    },
+    {
+      "id": "menuText",
+      "type": "text",
+      "label": "Menu Text"
+    },
+    {
+      "id": "listenTitle",
+      "type": "text",
+      "label": "Listen Title"
+    },
+    {
+      "id": "linstenLink--url",
+      "type": "url",
+      "label": "Linsten Link"
+    },
+    {
+      "id": "listenIcon--image_picker",
+      "type": "image_picker",
+      "label": "Listen Icon",
+      "info": "image size - 40px wide : 40px tall"
+    },
+    {
+      "id": "listenText",
+      "type": "text",
+      "label": "Listen Text"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor Id"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "SliderImage",
+      "name": "Slider Image",
+      "settings": [
+        {
+          "id": "image--image_picker",
+          "type": "image_picker",
+          "label": "Image",
+          "info": "image size - 1600px wide : 1400px tall"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Location"
+    }
+  ]
+}
+{% endschema %}

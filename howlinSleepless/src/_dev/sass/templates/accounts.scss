@@ -1,0 +1,43 @@
+.customer--red{
+    background: #E92827;
+    padding-top: 180px;
+    .customer__heading h1{
+        font-family: Display;
+        text-transform: uppercase;
+        font-size: 80px;
+        color: white;
+        font-weight: 400;
+        margin-bottom: 100px;
+    }
+    .customer__content{
+        border: 2px solid black;
+        background: white;
+        box-shadow: 2px 2px black;
+        padding: 80px;
+        position: relative;
+        max-width: 960px;
+        margin: auto;
+    }
+    .customer__form{
+        max-width: none;
+    }
+    .form__group input{
+        border: 2px solid black;
+        background: white;
+        box-shadow: 2px 2px black;
+        &::placeholder{
+            color:black;
+        }
+    }
+    .customer__actionFlex{
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+        a{
+            color: #E92827;
+        }
+        .customer__actionSeperator{
+            margin: 0px 20px;
+        }
+    }
+}

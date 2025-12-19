@@ -1,0 +1,182 @@
+<div
+  class="pageMenu"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="pageMenu__inner">
+    <div class="pageMenu__title">
+      {{ section.settings.title }}
+    </div>
+    {% if section.settings.text != blank %}
+      <div class="pageMenu__text">
+        {{ section.settings.text }}
+      </div>
+    {% endif %}
+    {% if section.settings.buttonLink != blank %}
+      <a
+        class="pageMenu__button btn btn--white"
+        href="{{ section.settings.buttonLink }}"
+      >
+        {{ section.settings.buttonText }}
+      </a>
+    {% endif %}
+    <div class="pageMenu__grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'MenuItem' %}
+          {% if block.settings.link == blank %}
+            <div class="homeMenuSlide">
+              <div class="homeMenuSlide__inner">
+                <div class="homeMenuSlide__upper">
+                  <div class="homeMenuSlide__fireContainer">
+                    <img
+                      class="homeMenuSlide__fireImg"
+                      src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/flame.png?v=1718060416"
+                      alt="fire drawing"
+                    >
+                  </div>
+                  <div class="homeMenuSlide__foodContainer">
+                    <img
+                      class="homeMenuSlide__foodImg"
+                      src="{{ block.settings.foodImage--image_picker | img_url: '840x' }}"
+                      alt="{{ block.settings.foodImage--image_picker.alt }}"
+                    >
+                  </div>
+                </div>
+                <div class="homeMenuSlide__lower">
+                  <div class="homeMenuSlide__title">
+                    {{ block.settings.title }}
+                  </div>
+                  <div class="homeMenuSlide__text">
+                    {{ block.settings['text--richtext'] }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% else %}
+            <div class="homeMenuSlide">
+              <a
+                class="homeMenuSlide__inner"
+                href="{{ block.settings.link }}"
+              >
+                <div class="homeMenuSlide__upper">
+                  <div class="homeMenuSlide__fireContainer">
+                    <img
+                      class="homeMenuSlide__fireImg"
+                      src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/flame.png?v=1718060416"
+                      alt="fire drawing"
+                    >
+                  </div>
+                  <div class="homeMenuSlide__foodContainer">
+                    <img
+                      class="homeMenuSlide__foodImg"
+                      src="{{ block.settings.foodImage--image_picker | img_url: '840x' }}"
+                      alt="{{ block.settings.foodImage--image_picker.alt }}"
+                    >
+                  </div>
+                </div>
+                <div class="homeMenuSlide__lower">
+                  <div class="homeMenuSlide__title">
+                    {{ block.settings.title }}
+                  </div>
+                  <div class="homeMenuSlide__text">
+                    {{ block.settings['text--richtext'] }}
+                  </div>
+                </div>
+              </a>
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page Menu",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "label": "Text"
+    },
+    {
+      "id": "buttonLink",
+      "type": "url",
+      "label": "Button Link"
+    },
+    {
+      "id": "buttonText",
+      "type": "text",
+      "label": "Button Text"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "MenuItem",
+      "name": "Menu Item",
+      "settings": [
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link (optional)"
+        },
+        {
+          "id": "foodImage--image_picker",
+          "type": "image_picker",
+          "label": "Food Image",
+          "info": "image size - 840px wide : 705px tall"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Title"
+        },
+        {
+          "id": "text--richtext",
+          "type": "richtext",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Menu"
+    }
+  ]
+}
+{% endschema %}

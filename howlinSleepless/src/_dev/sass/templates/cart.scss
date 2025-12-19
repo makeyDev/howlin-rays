@@ -1,0 +1,391 @@
+.cart {
+  padding: 100px 0;
+  background: #E92827;
+  position: relative;
+  padding-top: 180px;
+
+
+  @include md {
+    padding: 60px 0;
+  }
+
+  &__heading {
+    padding-bottom: 80px;
+
+    @include md {
+      padding-bottom: 40px;
+    }
+  }
+
+  &__ship {
+    @include md {
+      margin-top: 20px;
+    }
+
+    &.is-free {
+      .title {
+        &--unfill {
+          display: none;
+        }
+        
+        &--fill {
+          display: inline-block;
+        }
+      }
+    }
+
+    .title {
+      display: inline-block;
+      margin-bottom: 10px;
+
+      &--fill {
+        display: none;
+      }
+    }
+
+    .shipping-bar {
+      height: 3px;
+      background: $grey;
+      position: relative;
+
+      &--progress {
+        @extend %trans;
+        height: 3px;
+        background: $black;
+        position: absolute;
+        top: 0;
+        left: 0;
+        max-width: 100%;
+      }
+    }
+  }
+
+  &__table {
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      thead {
+        @include md {
+          display: none;
+        }
+      }
+
+      th {
+        padding-bottom: 15px;
+      }
+
+      td {
+        padding: 20px 0;
+        border-bottom: 1px solid $grey;
+        border-top: 1px solid $grey;
+        // vertical-align: top;
+
+        .mobile-stuff {
+          display: none;
+
+          @include md {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+
+            .qty {
+              border: 1px solid $grey;
+              padding: 5px;
+              // margin-left: 100px;
+  
+              .js-qty {
+                padding: 15px 0;
+              }
+            }
+
+            .section {
+              &:not(:last-child) {
+                margin-bottom: 10px;
+              }
+
+              .label {
+                font-weight: 700;
+                width: 100px;
+              }
+            }
+          }
+        }
+
+        &.col {
+          &__product {
+            max-width: 360px;
+
+            .product {
+              &__image {
+                background: $white;
+                align-self: baseline;
+                width: 80px;
+                margin-right: 20px;
+              }
+            }
+
+            .title {
+              width: calc( 100% - 100px );
+
+              h3 {
+                align-items: flex-start;
+                width: 100%;
+    
+                a {
+                  width: calc( 100% - 65px );
+    
+                  &:hover {
+                    color: $black;
+                  }
+                }
+              }
+    
+              .var {
+                display: block;
+                margin-top: 5px;
+                // margin-bottom: 20px;
+              }
+
+              .delivery {
+                display: block;
+                margin-top: 5px;
+                font-size: 12px;
+              }
+
+              .remove-product {
+                color: $black;
+                font-size: 12px;
+                margin-top: 20px;
+                display: inline-block;
+
+                &:hover {
+                  color: $black;
+                }
+              }
+            }
+          }
+
+          &__qty {
+            .qty {
+              margin: 0 auto;
+              border: 1px solid $grey;
+              padding: 5px;
+  
+              .js-qty {
+                padding: 15px 0;
+              }
+            }
+          }
+
+          &__price,
+          &__qty,
+          &__total {
+            @include md {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &__footer {
+    padding-top: 20px;
+    
+    .shop-label {
+      @include md {
+        margin: 0 auto;
+      }
+
+      a {
+        &:hover {
+          color: $black;
+        }
+      }
+    }
+
+    .sg-widget {
+      padding-bottom: 10px;
+
+      .preview-container {
+        display: none !important;
+      }
+    }
+
+    .totals {
+      max-width: 320px;
+      width: 100%;
+
+      @include md {
+        max-width: 100%;
+        margin-top: 30px;
+      }
+
+      .disclaimer {
+        margin: 20px 0;
+      }
+
+      .btn {
+        max-width: 100%;
+      }
+    }
+  }
+
+  &--empty {
+    min-height: 50vh;
+
+    .inner {
+      padding: 0;
+      background: 0;
+
+      h1 {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        max-width: 290px;
+      }
+    }
+  }
+}
+.cart__background{
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  height: 100%;
+  padding: 100px 0;
+  padding-top: 180px;
+}
+.cart__backgroundFlex{
+  display: flex;
+    margin: auto;
+    width: calc(100% - 60px);
+    max-width: 1330px;
+    justify-content: space-between;
+}
+.cart--empty .cart__backgroundFlex{
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.cart__backgroundImage{
+  width: 304px;
+  margin: auto 0;
+}
+.cart__backgroundImage--right{
+  transform: scalex(-100%);
+}
+.cart__container{
+  position: relative;
+}
+h1.cart__title{
+  font-family: Display;
+  text-transform: uppercase;
+  font-size: 80px;
+  color: white;
+  font-weight: 400;
+  margin: 0;
+}
+.cart__accountHeader{
+  margin-top: 40px;
+  font-size: 25px;
+  color: white;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.cart__accountText{
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  a{
+    color: white;
+  }
+}
+.cart__heading{
+  text-align: center;
+}
+.cart__continueLink{
+  margin-top: 20px;
+  display: inline-block;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+}
+.cart__whiteBox{
+  border: 2px solid black;
+  background: white;
+  box-shadow: 2px 2px black;
+  padding: 80px;
+}
+.cart__whiteBoxInner{
+  display: flex;
+    justify-content: space-between;
+}
+.cart__table{
+  width: calc(100% - 320px);
+}
+.cart__footer{
+  width: 260px;
+  padding: 0;
+  .disclaimer{
+    line-height: 26px;
+    font-size: 16px;
+    text-align: left;
+  }
+}
+.cart__subtotalLable, .cart__subtotal{
+  text-transform: uppercase;
+  letter-spacing: 2.8px;
+}
+.cart__table table td.col__product .title h3 a{
+  font-size: 16px;
+    text-transform: uppercase;
+    color: black;
+    letter-spacing: 2.8px;
+}
+.cart__table table td.col__product .title .col__price{
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.cart__table .actions{
+  display: none;
+}
+.cart__table table td.col__qty .qty{
+  border: 2px solid black;
+  box-shadow: 2px 2px 0px black;
+}
+.col__qtyInner{
+  display: flex;
+  border-bottom: 0;
+  justify-content: center;
+  height: auto;
+}
+.cart__table table td.col__qty .qty{
+  margin:0;
+  margin-right:10px;
+}
+.cart__table table td.col__qty .remove-product{
+  display: block;
+  position: relative;
+  overflow: hidden;
+  margin: auto 0;
+  span{
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  img{
+    width: 20px;
+  }
+}
+.cart-table tr{
+  border-bottom: 2px dashed black;
+}

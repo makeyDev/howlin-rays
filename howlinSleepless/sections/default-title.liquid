@@ -1,0 +1,63 @@
+<div
+  class="pageTitle"
+  data-builder-index="{{ section.index0 }}"
+  {% if section.settings.anchorId %}
+    id="{{ section.settings.anchorId | handleize }}"
+  {% endif %}
+  style="padding-top:{{ section.settings.paddingTop--range }}px; padding-bottom:{{ section.settings.paddingBottom--range }}px;"
+>
+  <div class="pageTitle__inner">
+    {% if section.index0 == 0 %}
+      <h1 class="pageTitle__title">
+        {{ section.settings.title }}
+      </h1>
+    {% else %}
+      <h3 class="pageTitle__title">
+        {{ section.settings.title }}
+      </h3>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Default Page Title",
+  "settings": [
+    {
+      "id": "paddingTop--range",
+      "type": "range",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "paddingBottom--range",
+      "type": "range",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 160,
+      "default": 80,
+      "unit": "px",
+      "step": 5
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "anchorId",
+      "type": "text",
+      "label": "Anchor ID"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Default Page Title"
+    }
+  ]
+}
+{% endschema %}

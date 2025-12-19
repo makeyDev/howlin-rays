@@ -1,0 +1,50 @@
+{% assign _collection = product.collections[0] %}
+
+{% if collection %}
+  {% assign _collection = collection %}
+{% endif %}
+{% assign _prodList = _collection.products %}
+{% if product.metafields.custom.recommended_products != blank %}
+  {% assign _prodList = product.metafields.custom.recommended_products.value %}
+{% endif %}
+<div class="prodUpsell">
+  <div class="prodUpsell__inner">
+    <div class="prodUpsell__titleRow">
+      <div class="prodUpsell__title text--display">You Might Also Like...</div>
+
+      <a
+        class="prodUpsell__button btn btn--white"
+        href="{{ _collection.url }}"
+      >
+        Back to the shop
+      </a>
+    </div>
+    <div class="prodUpsell__flexContainer">
+      <div class="prodUpsell__swiperWrapper">
+        <div class="prodUpsell__swiper swiper-wrapper">
+          {% for _product in _prodList limit: 4 %}
+            <div class="prodUpsell__slide swiper-slide">
+              {% include 'product-card' %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="prodUpsell__arrows">
+      <button class="prodUpsell__sliderPrevious">
+        <img
+          class="prodUpsell__sliderPreviousArrow"
+          src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/previousArrow.png?v=1718213753"
+          alt="previous arrow"
+        >
+      </button>
+      <button class="prodUpsell__sliderNext">
+        <img
+          class="prodUpsell__sliderNextArrow"
+          src="https://cdn.shopify.com/s/files/1/0105/5444/1779/files/nextArrow.png?v=1718213753"
+          alt="next arrow"
+        >
+      </button>
+    </div>
+  </div>
+</div>

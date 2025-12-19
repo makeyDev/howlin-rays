@@ -1,0 +1,86 @@
+<section class="blog__hero">
+  {% if section.settings.featured_article != blank %}
+    <img width="1920" height="420" src="{{ section.settings.featured_article.image | img_url: 'master' }}" alt="{{ section.settings.featured_article.image.alt }}" class="hero__image hero__image--desktop" />
+    
+    {% if section.settings.featured_article.metafields["global"]["featured_image_mobile"] != blank %}
+      <img width="320" height="500" src="{{ section.settings.featured_article.metafields["global"]["featured_image_mobile"] }}" alt="" class="hero__image hero__image--mobile" />
+    {% endif %}
+
+    <div class="hero__copy">
+      <div class="inner text-center">
+        <h1>{{ section.settings.featured_article.title }}</h1>
+        <p>{{ section.settings.featured_article.content | truncatewords: 20, '...' | strip_html  }}</p>
+        <a href="{{ section.settings.featured_article.url }}" class="btn btn--solid">Read More</a>
+      </div>
+    </div>
+
+    {% if section.settings.featured_article.metafields["global"]["featured_image_mobile"] != blank %}
+      <style>
+        .hero__image--mobile {
+          display: none;
+        }
+
+        @media( max-width: 576px ) {
+          .hero__image--desktop {
+            display: none;
+          }
+
+          .hero__image--mobile {
+            display: block;
+          }
+        }
+      </style>
+    {% endif %}
+
+  {% else %}
+
+    {% for article in blog.articles limit:1 %}
+      <img width="1920" height="420" src="{{ article.image | img_url: 'master' }}" alt="{{ article.image.alt }}" class="hero__image" />
+
+      {% if article.metafields["global"]["featured_image_mobile"] != blank %}
+        <img width="320" height="500" src="{{ article.metafields["global"]["featured_image_mobile"] }}" alt="" class="hero__image hero__image--mobile" />
+      {% endif %}
+
+      <div class="hero__copy">
+        <div class="inner text-center">
+          <h1>{{ article.title }}</h1>
+          <p>{{ article.content | truncatewords: 20, '...' | strip_html  }}</p>
+          <a href="{{ article.url }}" class="btn btn--solid">Read More</a>
+        </div>
+      </div>
+
+      {% if article.metafields["global"]["featured_image_mobile"] != blank %}
+        <style>
+          .hero__image--mobile {
+            display: none;
+          }
+
+          @media( max-width: 576px ) {
+            .hero__image--desktop {
+              display: none;
+            }
+
+            .hero__image--mobile {
+              display: block;
+            }
+          }
+        </style>
+      {% endif %}
+
+    {% endfor %}
+
+  {% endif %}
+</section>
+
+{% schema %}
+{
+	"name": "Blog Hero",
+  "settings": [
+    {
+      "id": "featured_article", 
+      "type": "article",
+      "label": "Choose Featured Article"
+    }
+  ]
+}
+{% endschema %}
